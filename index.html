@@ -154,6 +154,10 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .blk>.sec:first-child,.blk>.night:first-child{margin-top:0}
 #later .night+.night{border-top:1px solid rgba(255,255,255,.06);padding-top:16px}
 html{scroll-padding-top:12px}
+.langs{display:flex;justify-content:center;gap:4px;margin:10px 0 0}
+.langs button{min-width:44px;min-height:34px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:700 12.5px Inter,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.langs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -164,23 +168,26 @@ html{scroll-padding-top:12px}
     <div class="av"><img src="avatar.jpg" alt="Luffy" width="90" height="90"></div>
     <h1 id="nm">Luffy · Malte</h1>
     <p id="tg">Les meilleures soirées de Malte. Tu réserves ici, je m'occupe du reste.</p>
-    <ul class="trust"><li>Billetterie officielle</li></ul>
+    <ul class="trust"><li data-t="official">Billetterie officielle</li></ul>
+    <div class="langs" id="langs" role="group" aria-label="Langue / Language">
+      <button type="button" data-l="fr" lang="fr">FR</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="it" lang="it">IT</button><button type="button" data-l="es" lang="es">ES</button>
+    </div>
   </header>
 
   <section class="night blk" id="tonight" aria-live="polite"></section>
   <section class="blk" id="top10" hidden></section>
 
   <section class="blk" id="calendrier" aria-labelledby="cal-t">
-    <h2 class="sec" id="cal-t">Tu viens quand ?</h2>
-    <p class="meta">Choisis tes dates, je te montre tout ce qui se passe pendant ton séjour.</p>
+    <h2 class="sec" id="cal-t" data-t="calTitle">Tu viens quand ?</h2>
+    <p class="meta" data-t="calSub">Choisis tes dates, je te montre tout ce qui se passe pendant ton séjour.</p>
     <div class="dates">
-      <label>Arrivée<input type="date" id="d1"></label>
-      <label>Départ<input type="date" id="d2"></label>
+      <label><span data-t="arrival">Arrivée</span><input type="date" id="d1"></label>
+      <label><span data-t="departure">Départ</span><input type="date" id="d2"></label>
     </div>
     <div class="quick" id="quick">
-      <button type="button" data-q="7">7 prochains jours</button>
-      <button type="button" data-q="we">Ce week-end</button>
-      <button type="button" data-q="all">Tout</button>
+      <button type="button" data-q="7" data-t="q7">7 prochains jours</button>
+      <button type="button" data-q="we" data-t="qWe">Ce week-end</button>
+      <button type="button" data-q="all" data-t="qAll">Tout</button>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div id="cal"></div>
@@ -193,72 +200,126 @@ html{scroll-padding-top:12px}
 
 <script>
 {
+/* ====== Traductions ====== */
+const I18N = {
+  fr:{loc:"fr-FR", official:"Billetterie officielle", tonight:"Ce soir", today:"Aujourd'hui", tomorrowNight:"Demain soir", tomorrow:"Demain", soon:"À venir",
+      live:"En ce moment · réserve avant la fermeture", inMin:"Ça commence dans {m} min", inH:"Ça commence dans {h} h {mm}", inD:"Dans {d} jour", inDs:"Dans {d} jours",
+      book:"Réserver ma place →", bookShort:"Réserver →", doors:"portes", openNow:"Ouvert maintenant · jusqu'à {t}",
+      top:"Mon top 10", topSub:"Mes recommandations", calTitle:"Tu viens quand ?", calSub:"Choisis tes dates, je te montre tout ce qui se passe pendant ton séjour.",
+      arrival:"Arrivée", departure:"Départ", q7:"7 prochains jours", qWe:"Ce week-end", qAll:"Tout", count1:"1 événement pendant ton séjour", countN:"{n} événements pendant ton séjour",
+      empty:"Rien n'est encore publié sur ces dates. Les événements apparaissent ici dès qu'ils sont annoncés", emptyDm:", ou <a href=\"{u}\" rel=\"noopener\">envoie-moi un DM</a> pour savoir ce qui se prépare",
+      all:"Toutes les prochaines soirées", socials:"Mes réseaux", ask:"Des questions ? Envoie-moi un DM.", dm:"Envoyer un DM", ig:"Écris-moi sur Instagram", tt:"Mes vidéos sur TikTok",
+      none:"Les prochaines soirées arrivent très vite. Suis-moi pour ne rien rater.", err:"Impossible de charger les soirées, réessaie dans un instant.", prev:"Soirée précédente", next:"Soirée suivante", title:"Soirées Malte · Réserve ta place"},
+  en:{loc:"en-GB", official:"Official ticketing", tonight:"Tonight", today:"Today", tomorrowNight:"Tomorrow night", tomorrow:"Tomorrow", soon:"Coming up",
+      live:"Happening now · book before closing", inMin:"Starts in {m} min", inH:"Starts in {h} h {mm}", inD:"In {d} day", inDs:"In {d} days",
+      book:"Book my spot →", bookShort:"Book →", doors:"doors", openNow:"Open now · until {t}",
+      top:"My top 10", topSub:"My picks", calTitle:"When are you coming?", calSub:"Pick your dates and I'll show you everything happening during your stay.",
+      arrival:"Arrival", departure:"Departure", q7:"Next 7 days", qWe:"This weekend", qAll:"All", count1:"1 event during your stay", countN:"{n} events during your stay",
+      empty:"Nothing is published for these dates yet. Events show up here as soon as they're announced", emptyDm:", or <a href=\"{u}\" rel=\"noopener\">send me a DM</a> to find out what's coming",
+      all:"All upcoming parties", socials:"My socials", ask:"Questions? Send me a DM.", dm:"Send a DM", ig:"Message me on Instagram", tt:"My TikTok videos",
+      none:"New parties are coming very soon. Follow me so you don't miss them.", err:"Couldn't load the parties, please try again in a moment.", prev:"Previous party", next:"Next party", title:"Malta parties · Book your spot"},
+  it:{loc:"it-IT", official:"Biglietteria ufficiale", tonight:"Stasera", today:"Oggi", tomorrowNight:"Domani sera", tomorrow:"Domani", soon:"In arrivo",
+      live:"In corso · prenota prima della chiusura", inMin:"Inizia tra {m} min", inH:"Inizia tra {h} h {mm}", inD:"Tra {d} giorno", inDs:"Tra {d} giorni",
+      book:"Prenota il mio posto →", bookShort:"Prenota →", doors:"apertura", openNow:"Aperto ora · fino alle {t}",
+      top:"La mia top 10", topSub:"I miei consigli", calTitle:"Quando arrivi?", calSub:"Scegli le tue date e ti mostro tutto quello che succede durante il tuo soggiorno.",
+      arrival:"Arrivo", departure:"Partenza", q7:"Prossimi 7 giorni", qWe:"Questo weekend", qAll:"Tutto", count1:"1 evento durante il tuo soggiorno", countN:"{n} eventi durante il tuo soggiorno",
+      empty:"Non c'è ancora niente di pubblicato per queste date. Gli eventi appaiono qui appena vengono annunciati", emptyDm:", oppure <a href=\"{u}\" rel=\"noopener\">mandami un DM</a> per sapere cosa si prepara",
+      all:"Tutte le prossime serate", socials:"I miei social", ask:"Domande? Mandami un DM.", dm:"Manda un DM", ig:"Scrivimi su Instagram", tt:"I miei video su TikTok",
+      none:"Le prossime serate arrivano prestissimo. Seguimi per non perderle.", err:"Impossibile caricare le serate, riprova tra un attimo.", prev:"Serata precedente", next:"Serata successiva", title:"Serate a Malta · Prenota il tuo posto"},
+  es:{loc:"es-ES", official:"Venta oficial de entradas", tonight:"Esta noche", today:"Hoy", tomorrowNight:"Mañana por la noche", tomorrow:"Mañana", soon:"Próximamente",
+      live:"Ahora mismo · reserva antes del cierre", inMin:"Empieza en {m} min", inH:"Empieza en {h} h {mm}", inD:"En {d} día", inDs:"En {d} días",
+      book:"Reservar mi plaza →", bookShort:"Reservar →", doors:"puertas", openNow:"Abierto ahora · hasta las {t}",
+      top:"Mi top 10", topSub:"Mis recomendaciones", calTitle:"¿Cuándo vienes?", calSub:"Elige tus fechas y te enseño todo lo que pasa durante tu estancia.",
+      arrival:"Llegada", departure:"Salida", q7:"Próximos 7 días", qWe:"Este fin de semana", qAll:"Todo", count1:"1 evento durante tu estancia", countN:"{n} eventos durante tu estancia",
+      empty:"Todavía no hay nada publicado para estas fechas. Los eventos aparecen aquí en cuanto se anuncian", emptyDm:", o <a href=\"{u}\" rel=\"noopener\">mándame un DM</a> para saber qué se prepara",
+      all:"Todas las próximas fiestas", socials:"Mis redes", ask:"¿Preguntas? Mándame un DM.", dm:"Enviar un DM", ig:"Escríbeme por Instagram", tt:"Mis vídeos de TikTok",
+      none:"Las próximas fiestas llegan muy pronto. Sígueme para no perdértelas.", err:"No se han podido cargar las fiestas, inténtalo de nuevo en un momento.", prev:"Fiesta anterior", next:"Fiesta siguiente", title:"Fiestas en Malta · Reserva tu plaza"}
+};
+const LANGS = Object.keys(I18N);
+const pickLang = () => {
+  try { const s = localStorage.getItem("lang"); if(LANGS.includes(s)) return s; } catch(e) {}
+  for(const l of navigator.languages || [navigator.language || ""]){ const k = String(l).slice(0,2).toLowerCase(); if(LANGS.includes(k)) return k; }
+  return "en";
+};
+let LANG = pickLang();
+const t = (k, v={}) => (I18N[LANG][k] ?? I18N.fr[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
+const tr = v => v && typeof v === "object" ? (v[LANG] || v.en || v.fr || "") : (v || "");
+
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
 const TZ = "Europe/Malta";
-const fDay = new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:TZ});
-const fTime = new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:TZ});
+let fDay, fTime, fShort;
+const setFormats = () => {
+  const loc = I18N[LANG].loc;
+  fDay = new Intl.DateTimeFormat(loc,{weekday:"long",day:"numeric",month:"long",timeZone:TZ});
+  fTime = new Intl.DateTimeFormat(loc,{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:TZ});
+  fShort = new Intl.DateTimeFormat(loc,{weekday:"short",day:"numeric",month:"short",timeZone:TZ});
+};
 const fKey = new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:TZ});
 const fHM = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:TZ});
 const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
-const END_H = 4;              /* les soirées finissent à 4h */
-const SHIFT = 6*3600e3;       /* une soirée qui commence après minuit compte pour la veille */
-const nightKey = t => fKey.format(new Date(t - SHIFT));
-/* fin d'une soirée : le prochain 4h qui suit son début */
-const endOf = t => { const [h,m] = fHM.format(new Date(t)).split(":").map(Number);
-  let hrs = (END_H - h + 24) % 24; if(hrs === 0) hrs = 24;
-  return t + hrs*3600e3 - m*60e3; };
+const END_H = 4;              /* fin par défaut : 4h */
+const SHIFT = 6*3600e3;       /* un événement qui commence après minuit compte pour la veille */
+const nightKey = ms => fKey.format(new Date(ms - SHIFT));
+const endOf = ms => { const [h,m] = fHM.format(new Date(ms)).split(":").map(Number);
+  let hrs = (END_H - h + 24) % 24; if(hrs === 0) hrs = 24; return ms + hrs*3600e3 - m*60e3; };
 const TT = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.6 2h-3.3v13.1a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.9a6.3 6.3 0 1 0 5.3 6.2V8.4a7.9 7.9 0 0 0 4.4 1.4V6.5A4.6 4.6 0 0 1 16.6 2Z"/></svg>';
-const IG = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="#fff"/></svg>';
+const IG = c => `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="${c}" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="${c}" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="${c}"/></svg>`;
 
 let SITE = null, shownKey = null;
-const sig = list => list.map(n => n.key + ":" + n.evs.map(e => e.slug + (Date.now() >= e.t ? "+" : "")).join(",")).join("|");
+const igHandle = () => SITE && SITE.instagram ? String(SITE.instagram).replace(/^@/,'') : '';
 
-function nights(){
-  const now = Date.now(), map = new Map();
-  for(const e of SITE.events || []){
-    const t = new Date(e.start).getTime(), end = e.end ? new Date(e.end).getTime() : endOf(t);
-    if(end <= now) continue;                       /* un événement terminé disparaît, même si la nuit continue */
-    const k = nightKey(t);
-    if(!map.has(k)) map.set(k, {key:k, evs:[], first:t, end});
-    const n = map.get(k); n.evs.push({...e, t, te:end}); n.first = Math.min(n.first, t); n.end = Math.max(n.end, end);
-  }
-  const list = [...map.values()].sort((a,b) => a.first - b.first);
-  list.forEach(n => n.evs.sort((a,b) => a.t - b.t));
-  return list;
-}
-function label(n, big){
+/* ---------- données ---------- */
+function upcoming(){
   const now = Date.now();
-  const day = cap(fDay.format(new Date(n.first)));
+  return (SITE.events || []).map(e => {
+    const ms = new Date(e.start).getTime(), te = e.end ? new Date(e.end).getTime() : endOf(ms);
+    return {...e, t: ms, te, key: nightKey(ms)};
+  }).filter(e => e.te > now).sort((a,b) => a.t - b.t);
+}
+function nights(){
+  const map = new Map();
+  for(const e of upcoming()){
+    if(!map.has(e.key)) map.set(e.key, {key:e.key, evs:[], first:e.t});
+    const n = map.get(e.key); n.evs.push(e); n.first = Math.min(n.first, e.t);
+  }
+  return [...map.values()].sort((a,b) => a.first - b.first);
+}
+const sig = list => LANG + "|" + list.map(n => n.key + ":" + n.evs.map(e => e.slug + (Date.now() >= e.t ? "+" : "")).join(",")).join("|");
+
+/* ---------- fil principal ---------- */
+function label(n, big){
+  const now = Date.now(), day = cap(fDay.format(new Date(n.first)));
   const dayTime = +fHM.format(new Date(n.first)).slice(0,2) < 17;   /* beach club, après-midi... */
-  if(n.key === nightKey(now)) return [dayTime ? "Aujourd'hui" : "Ce soir", day];
-  if(n.key === nightKey(now + 864e5)) return [dayTime ? "Demain" : "Demain soir", day];
-  return big ? ["À venir", day] : [day, ""];
+  if(n.key === nightKey(now)) return [t(dayTime ? "today" : "tonight"), day];
+  if(n.key === nightKey(now + 864e5)) return [t(dayTime ? "tomorrow" : "tomorrowNight"), day];
+  return big ? [t("soon"), day] : [day, ""];
 }
 function status(n){
   const now = Date.now();
-  if(now >= n.first) return "En ce moment · réserve avant la fermeture";
+  if(now >= n.first) return t("live");
   const m = Math.round((n.first - now)/60000);
-  if(m < 60) return `Ça commence dans ${m} min`;
-  if(m < 24*60) return `Ça commence dans ${Math.floor(m/60)} h ${String(m%60).padStart(2,"0")}`;
+  if(m < 60) return t("inMin", {m});
+  if(m < 24*60) return t("inH", {h: Math.floor(m/60), mm: String(m%60).padStart(2,"0")});
   const d = Math.round(m/1440);
-  return `Dans ${d} jour${d>1?'s':''}`;
+  return t(d > 1 ? "inDs" : "inD", {d});
 }
+const hours = e => `${fTime.format(new Date(e.t))} – ${fTime.format(new Date(e.te))}`;
 const slide = (e, big, i) => `<article class="sl">
-    <div class="ph"><img src="${esc(e.img)}" alt="Flyer ${esc(e.name)}" decoding="async" ${big && i===0 ? 'fetchpriority="high"' : 'loading="lazy"'}><span class="ph-t">${esc(e.name)}</span>${e.tag?`<span class="hot">${esc(e.tag)}</span>`:''}</div>
+    <div class="ph"><img src="${esc(e.img)}" alt="${esc(e.name)}" decoding="async" ${big && i===0 ? 'fetchpriority="high"' : 'loading="lazy"'}><span class="ph-t">${esc(e.name)}</span>${tr(e.tag)?`<span class="hot">${esc(tr(e.tag))}</span>`:''}</div>
     <div class="body">
       <h3>${esc(e.name)}</h3>
-      <p class="meta"><b>${esc(fTime.format(new Date(e.t)))} – ${esc(fTime.format(new Date(e.te)))}</b>${e.doors?' · portes '+esc(e.doors):''}<br>${esc(e.place)}</p>
-      ${Date.now() >= e.t ? `<p class="live">Ouvert maintenant · jusqu'à ${esc(fTime.format(new Date(e.te)))}</p>` : ''}
-      ${e.line?`<p class="line">${esc(e.line)}</p>`:''}
-      <a class="btn${big && i===0 ? ' pulse' : ''}" href="${esc(e.link)}" rel="noopener">Réserver ma place →</a>
+      <p class="meta"><b>${esc(hours(e))}</b>${e.doors?' · '+t("doors")+' '+esc(e.doors):''}<br>${esc(e.place)}</p>
+      ${Date.now() >= e.t ? `<p class="live">${esc(t("openNow",{t:fTime.format(new Date(e.te))}))}</p>` : ''}
+      ${tr(e.line)?`<p class="line">${esc(tr(e.line))}</p>`:''}
+      <a class="btn${big && i===0 ? ' pulse' : ''}" href="${esc(e.link)}" rel="noopener">${esc(t("book"))}</a>
     </div></article>`;
 const row = (n, big) => {
-  const [t, sub] = label(n, big);
-  return `<div class="nh"><h2>${esc(t)}</h2>${sub?`<span>${esc(sub)}</span>`:''}</div>
+  const [ti, sub] = label(n, big);
+  return `<div class="nh"><h2>${esc(ti)}</h2>${sub?`<span>${esc(sub)}</span>`:''}</div>
   ${big?`<p class="st" id="st">${esc(status(n))}</p>`:''}
-  <div class="rail-w"><div class="rail${big?' big':''}" tabindex="0" aria-label="Soirées : ${esc(t)}">${n.evs.map((e,i)=>slide(e,big,i)).join('')}</div>
-  ${n.evs.length>1?`<button class="nav prev" type="button" aria-label="Soirée précédente">‹</button><button class="nav next" type="button" aria-label="Soirée suivante">›</button>`:''}</div>
+  <div class="rail-w"><div class="rail${big?' big':''}" tabindex="0" aria-label="${esc(ti)}">${n.evs.map((e,i)=>slide(e,big,i)).join('')}</div>
+  ${n.evs.length>1?`<button class="nav prev" type="button" aria-label="${esc(t("prev"))}">‹</button><button class="nav next" type="button" aria-label="${esc(t("next"))}">›</button>`:''}</div>
   ${big && n.evs.length>1?`<div class="dots">${n.evs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}`;
 };
 
@@ -266,14 +327,11 @@ function render(){
   const list = nights();
   shownKey = sig(list);
   const top = $("tonight"), later = $("later");
-  if(!list.length){
-    top.innerHTML = '<p class="meta">Les prochaines soirées arrivent très vite. Suis-moi pour ne rien rater.</p>';
-    later.innerHTML = ''; return;
-  }
+  renderTop();
+  if(!list.length){ top.innerHTML = `<p class="meta">${esc(t("none"))}</p>`; later.innerHTML = ''; return; }
   top.innerHTML = row(list[0], true);
-  renderTop(list);
-  later.innerHTML = list.length > 1 ? '<h2 class="sec">Toutes les prochaines soirées</h2>' + list.slice(1).map(n => `<section class="night">${row(n,false)}</section>`).join('') : '';
-  document.querySelectorAll('.ph img').forEach(im => im.addEventListener('error', () => im.remove()));
+  later.innerHTML = list.length > 1 ? `<h2 class="sec">${esc(t("all"))}</h2>` + list.slice(1).map(n => `<section class="night">${row(n,false)}</section>`).join('') : '';
+  document.querySelectorAll('#tonight img,#later img').forEach(im => im.addEventListener('error', () => im.remove()));
   document.querySelectorAll('.rail-w').forEach(w => {
     const r = w.querySelector('.rail');
     const step = d => { const s = r.querySelector('.sl'); r.scrollBy({left: d*(s.offsetWidth+12), behavior:"smooth"}); };
@@ -288,26 +346,15 @@ function render(){
   }, {passive:true});
 }
 
-/* ---------- événements à venir (à plat) ---------- */
-function upcoming(){
-  const now = Date.now();
-  return (SITE.events || []).map(e => {
-    const t = new Date(e.start).getTime(), te = e.end ? new Date(e.end).getTime() : endOf(t);
-    return {...e, t, te, key: nightKey(t)};
-  }).filter(e => e.te > now).sort((a,b) => a.t - b.t);
-}
-const fShort = new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short",timeZone:TZ});
-
-/* ---------- Top 10 ---------- */
+/* ---------- Top 10 : ta liste dans config.json, sinon les prochains événements ---------- */
 function renderTop(){
   const box = $("top10"), evs = upcoming();
-  const preview = /apercu-top10/.test(location.search);
-  const slugs = preview ? evs.map(e => e.slug) : (SITE.top10 || []);
-  const items = slugs.map(s => evs.find(e => e.slug === s)).filter(Boolean).slice(0, 10);
+  const picks = (SITE.top10 || []).map(s => evs.find(e => e.slug === s)).filter(Boolean);
+  const items = (picks.length ? picks : evs).slice(0, 10);
   if(!items.length){ box.hidden = true; box.innerHTML = ''; return; }
   box.hidden = false;
-  box.innerHTML = `<div class="nh"><h2>Mon top 10</h2><span>Mes recommandations</span></div>
-    <div class="t10">${items.map((e,i) => `<a href="${esc(e.link)}" rel="noopener" aria-label="Numéro ${i+1} : ${esc(e.name)}, réserver">
+  box.innerHTML = `<div class="nh"><h2>${esc(t("top"))}</h2><span>${esc(t("topSub"))}</span></div>
+    <div class="t10">${items.map((e,i) => `<a href="${esc(e.link)}" rel="noopener" aria-label="${i+1}. ${esc(e.name)}">
       <span class="n" aria-hidden="true">${i+1}</span>
       <div class="pc"><div class="im"><img src="${esc(e.img)}" alt="" loading="lazy" decoding="async"></div>
       <b>${esc(e.name)}</b><small>${esc(cap(fShort.format(new Date(e.t))))}</small></div></a>`).join('')}</div>`;
@@ -317,23 +364,19 @@ function renderTop(){
 /* ---------- Calendrier de séjour ---------- */
 const addDays = (key, n) => { const d = new Date(key + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
 function initCal(){
-  const d1 = $("d1"), d2 = $("d2"), today = fKey.format(new Date());
+  const d1 = $("d1"), d2 = $("d2"), today = fKey.format(new Date()), evs = upcoming();
+  const last = evs.length ? evs[evs.length-1].key : today;
   d1.min = d2.min = today;
-  const evs = upcoming();
-  d1.value = today; d2.value = evs.length && evs[evs.length-1].key > addDays(today, 6) ? evs[evs.length-1].key : addDays(today, 6);   /* par défaut : tout ce qui est publié */
-  if(evs.length) d1.max = d2.max = evs[evs.length-1].key > d2.value ? evs[evs.length-1].key : d2.value;
+  d1.value = today; d2.value = last > addDays(today, 6) ? last : addDays(today, 6);   /* par défaut : tout ce qui est publié */
   d1.addEventListener("change", () => { if(d2.value < d1.value) d2.value = d1.value; renderCal(); });
   d2.addEventListener("change", () => { if(d2.value < d1.value) d1.value = d2.value; renderCal(); });
   $("quick").addEventListener("click", ev => {
     const q = ev.target.closest("button")?.dataset.q; if(!q) return;
-    const t = fKey.format(new Date());
-    if(q === "7"){ d1.value = t; d2.value = addDays(t, 6); }
-    if(q === "we"){
-      const wd = new Date(t + "T12:00:00Z").getUTCDay();          /* 0 = dimanche */
-      d1.value = wd === 0 || wd >= 5 ? t : addDays(t, 5 - wd);
-      d2.value = addDays(t, (7 - wd) % 7);
-    }
-    if(q === "all"){ const e = upcoming(); d1.value = t; d2.value = e.length ? e[e.length-1].key : addDays(t, 30); }
+    const td = fKey.format(new Date());
+    if(q === "7"){ d1.value = td; d2.value = addDays(td, 6); }
+    if(q === "we"){ const wd = new Date(td + "T12:00:00Z").getUTCDay();          /* 0 = dimanche */
+      d1.value = wd === 0 || wd >= 5 ? td : addDays(td, 5 - wd); d2.value = addDays(td, (7 - wd) % 7); }
+    if(q === "all"){ const e = upcoming(); d1.value = td; d2.value = e.length ? e[e.length-1].key : addDays(td, 30); }
     renderCal();
   });
   renderCal();
@@ -341,12 +384,11 @@ function initCal(){
 function renderCal(){
   const d1 = $("d1").value, d2 = $("d2").value, box = $("cal");
   if(!d1 || !d2) return;
-  const evs = upcoming().filter(e => e.key >= d1 && e.key <= d2);
-  const n = evs.length;
-  $("count").textContent = n ? `${n} événement${n>1?'s':''} pendant ton séjour` : '';
+  const evs = upcoming().filter(e => e.key >= d1 && e.key <= d2), n = evs.length;
+  $("count").textContent = n ? t(n > 1 ? "countN" : "count1", {n}) : '';
   if(!n){
-    const ig = SITE.instagram ? String(SITE.instagram).replace(/^@/,'') : '';
-    box.innerHTML = `<div class="empty">Rien n'est encore publié sur ces dates. Les événements apparaissent ici dès qu'ils sont annoncés${ig?`, ou <a href="https://ig.me/m/${encodeURIComponent(ig)}" rel="noopener">envoie-moi un DM</a> pour savoir ce qui se prépare`:''}.</div>`;
+    const ig = igHandle();
+    box.innerHTML = `<div class="empty">${esc(t("empty"))}${ig ? t("emptyDm",{u:"https://ig.me/m/"+encodeURIComponent(ig)}) : ''}.</div>`;
     return;
   }
   const days = [];
@@ -355,22 +397,39 @@ function renderCal(){
     ${d.evs.map(e => `<article class="ce">
       <div class="th"><img src="${esc(e.img)}" alt="" loading="lazy" decoding="async"></div>
       <div><h4>${esc(e.name)}</h4>
-        <p class="meta"><b>${esc(fTime.format(new Date(e.t)))} – ${esc(fTime.format(new Date(e.te)))}</b><br>${esc(e.place)}</p>
-        <a class="btn" href="${esc(e.link)}" rel="noopener">Réserver →</a></div>
+        <p class="meta"><b>${esc(hours(e))}</b><br>${esc(e.place)}</p>
+        <a class="btn" href="${esc(e.link)}" rel="noopener">${esc(t("bookShort"))}</a></div>
     </article>`).join('')}</section>`).join('');
   box.querySelectorAll('img').forEach(im => im.addEventListener('error', () => im.remove()));
 }
 
+/* ---------- textes fixes, réseaux, langue ---------- */
+function applyLang(){
+  setFormats();
+  document.documentElement.lang = LANG;
+  document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === LANG));
+  if(SITE){
+    if(SITE.tagline) $("tg").textContent = tr(SITE.tagline);
+    const ig = igHandle(); let c = '';
+    if(ig) c += `<p class="dmq">${esc(t("ask"))}</p><a class="dm" href="https://ig.me/m/${encodeURIComponent(ig)}" rel="noopener">${IG("#000")} ${esc(t("dm"))}</a>`
+             + `<a class="alt" href="https://instagram.com/${encodeURIComponent(ig)}" rel="noopener">${IG("#fff")} ${esc(t("ig"))} <em>@${esc(ig)}</em></a>`;
+    if(SITE.tiktok){ const h = String(SITE.tiktok).replace(/^@/,''); c += `<a class="alt" href="https://www.tiktok.com/@${encodeURIComponent(h)}" rel="noopener">${TT} ${esc(t("tt"))} <em>@${esc(h)}</em></a>`; }
+    $("contact").innerHTML = c ? `<h2 class="sec">${esc(t("socials"))}</h2>` + c : '';
+  }
+}
+$("langs").addEventListener("click", ev => {
+  const l = ev.target.closest("button")?.dataset.l; if(!l || l === LANG) return;
+  LANG = l; try { localStorage.setItem("lang", l); } catch(e) {}
+  applyLang(); if(SITE){ render(); renderCal(); }
+});
+applyLang();
+
 function start(site){
   SITE = site;
   if(site.name) $("nm").textContent = site.name;
-  if(site.tagline) $("tg").textContent = site.tagline;
-  let c = '';
-  if(site.instagram){ const h = String(site.instagram).replace(/^@/,''); c += `<a class="alt" href="https://instagram.com/${encodeURIComponent(h)}" rel="noopener">${IG} Écris-moi sur Instagram <em>@${esc(h)}</em></a>`; }
-  if(site.tiktok){ const h = String(site.tiktok).replace(/^@/,''); c += `<a class="alt" href="https://www.tiktok.com/@${encodeURIComponent(h)}" rel="noopener">${TT} Mes vidéos sur TikTok <em>@${esc(h)}</em></a>`; }
-  const ig = site.instagram ? String(site.instagram).replace(/^@/,'') : '';
-  const dm = ig ? `<p class="dmq">Des questions ? Envoie-moi un DM.</p><a class="dm" href="https://ig.me/m/${encodeURIComponent(ig)}" rel="noopener">${IG.replace(/#fff/g,'#000')} Envoyer un DM</a>` : '';
-  if(c) $("contact").innerHTML = '<h2 class="sec">Mes réseaux</h2>' + dm + c;
+  applyLang();
   render();
   initCal();
   setInterval(() => {
@@ -381,7 +440,7 @@ function start(site){
 }
 if(window.SITE) start(window.SITE);
 else fetch("data/site.json?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(r=>r.json()).then(start)
-  .catch(() => { $("tonight").innerHTML = '<p class="meta">Impossible de charger les soirées, réessaie dans un instant.</p>'; });
+  .catch(() => { $("tonight").innerHTML = `<p class="meta">${esc(t("err"))}</p>`; });
 }
 </script>
 </body>

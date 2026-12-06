@@ -2,33 +2,88 @@
   "organizer": "life-events-ltd",
   "affiliate_code": "RLAAEAI2",
   "name": "Luffy · Malte",
-  "tagline": "Les meilleures soirées de Malte. Tu réserves ici, je m'occupe du reste.",
+  "tagline": {
+    "fr": "Les meilleures soirées de Malte. Tu réserves ici, je m'occupe du reste.",
+    "en": "The best parties in Malta. Book here, I'll take care of the rest.",
+    "it": "Le migliori serate di Malta. Prenoti qui, al resto penso io.",
+    "es": "Las mejores fiestas de Malta. Reserva aquí, yo me encargo del resto."
+  },
   "instagram": "luffy.malta",
   "events": {
     "naugty-xmas-toyroom": {
       "name": "Naughty Xmas",
-      "line": "Le Grinch prend Toy Room : show de batterie live, danseuses, surprises",
-      "tag": "Spécial Noël"
+      "line": {
+        "fr": "Le Grinch prend Toy Room : show de batterie live, danseuses, surprises",
+        "en": "The Grinch takes over Toy Room: live drum show, dancers, surprises",
+        "it": "Il Grinch conquista il Toy Room: show di batteria dal vivo, ballerine, sorprese",
+        "es": "El Grinch toma Toy Room: show de batería en directo, bailarinas, sorpresas"
+      },
+      "tag": {
+        "fr": "Spécial Noël",
+        "en": "Christmas special",
+        "it": "Speciale Natale",
+        "es": "Especial Navidad"
+      }
     },
     "frank-the-chocolate-factory-toyroom": {
       "name": "Frank & the Chocolate Factory",
-      "line": "Boxing Day : bonbons offerts, Golden Ticket à gagner, animations toute la nuit",
-      "tag": "Golden Ticket"
+      "line": {
+        "fr": "Boxing Day : bonbons offerts, Golden Ticket à gagner, animations toute la nuit",
+        "en": "Boxing Day: free sweets, a Golden Ticket to win, entertainment all night",
+        "it": "Boxing Day: caramelle in regalo, un Golden Ticket da vincere, animazione tutta la notte",
+        "es": "Boxing Day: caramelos gratis, un Golden Ticket por ganar, animación toda la noche"
+      },
+      "tag": {
+        "fr": "Golden Ticket",
+        "en": "Golden Ticket",
+        "it": "Golden Ticket",
+        "es": "Golden Ticket"
+      }
     },
     "toy-room-nye-2027-the-midnight-show": {
       "name": "Toy Room NYE · The Midnight Show",
-      "line": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
-      "tag": "Nouvel An"
+      "line": {
+        "fr": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
+        "en": "Grand theatrical show before midnight, confetti, performances all night",
+        "it": "Grande show teatrale prima di mezzanotte, coriandoli, performance tutta la notte",
+        "es": "Gran show teatral antes de medianoche, confeti, actuaciones toda la noche"
+      },
+      "tag": {
+        "fr": "Nouvel An",
+        "en": "New Year's Eve",
+        "it": "Capodanno",
+        "es": "Nochevieja"
+      }
     },
     "new-year-at-infinity-by-hugo-s": {
       "name": "New Year at Infinity by Hugo's",
-      "line": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
-      "tag": "Nouvel An"
+      "line": {
+        "fr": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
+        "en": "Rooftop with views of the St Julian's fireworks · elegant dress code",
+        "it": "Rooftop con vista sui fuochi d'artificio di St Julian's · dress code elegante",
+        "es": "Rooftop con vistas a los fuegos artificiales de St Julian's · dress code elegante"
+      },
+      "tag": {
+        "fr": "Nouvel An",
+        "en": "New Year's Eve",
+        "it": "Capodanno",
+        "es": "Nochevieja"
+      }
     },
     "new-year-at-twentytwo": {
       "name": "New Year at Twenty Two",
-      "line": "Le rooftop le plus haut de Malte, DJs internationaux, feux d'artifice",
-      "tag": "Nouvel An"
+      "line": {
+        "fr": "Le rooftop le plus haut de Malte, DJs internationaux, feux d'artifice",
+        "en": "Malta's highest rooftop, international DJs, fireworks",
+        "it": "Il rooftop più alto di Malta, DJ internazionali, fuochi d'artificio",
+        "es": "El rooftop más alto de Malta, DJs internacionales, fuegos artificiales"
+      },
+      "tag": {
+        "fr": "Nouvel An",
+        "en": "New Year's Eve",
+        "it": "Capodanno",
+        "es": "Nochevieja"
+      }
     }
   },
   "tiktok": "luffy.malta",

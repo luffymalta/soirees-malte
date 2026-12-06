@@ -1,6 +1,11 @@
 {
   "name": "Luffy · Malte",
-  "tagline": "Les meilleures soirées de Malte. Tu réserves ici, je m'occupe du reste.",
+  "tagline": {
+    "fr": "Les meilleures soirées de Malte. Tu réserves ici, je m'occupe du reste.",
+    "en": "The best parties in Malta. Book here, I'll take care of the rest.",
+    "it": "Le migliori serate di Malta. Prenoti qui, al resto penso io.",
+    "es": "Las mejores fiestas de Malta. Reserva aquí, yo me encargo del resto."
+  },
   "instagram": "luffy.malta",
   "tiktok": "luffy.malta",
   "events": [
@@ -13,10 +18,20 @@
       "place": "Toy Room Malta",
       "img": "img/naugty-xmas-toyroom.jpg",
       "link": "https://www.getyourtickets.com/event/life-events-ltd/naugty-xmas-toyroom/RLAAEAI2",
-      "line": "Le Grinch prend Toy Room : show de batterie live, danseuses, surprises",
+      "line": {
+        "fr": "Le Grinch prend Toy Room : show de batterie live, danseuses, surprises",
+        "en": "The Grinch takes over Toy Room: live drum show, dancers, surprises",
+        "it": "Il Grinch conquista il Toy Room: show di batteria dal vivo, ballerine, sorprese",
+        "es": "El Grinch toma Toy Room: show de batería en directo, bailarinas, sorpresas"
+      },
       "from": null,
       "extra": "",
-      "tag": "Spécial Noël"
+      "tag": {
+        "fr": "Spécial Noël",
+        "en": "Christmas special",
+        "it": "Speciale Natale",
+        "es": "Especial Navidad"
+      }
     },
     {
       "slug": "frank-the-chocolate-factory-toyroom",
@@ -27,10 +42,20 @@
       "place": "Toy Room Malta",
       "img": "img/frank-the-chocolate-factory-toyroom.jpg",
       "link": "https://www.getyourtickets.com/event/life-events-ltd/frank-the-chocolate-factory-toyroom/RLAAEAI2",
-      "line": "Boxing Day : bonbons offerts, Golden Ticket à gagner, animations toute la nuit",
+      "line": {
+        "fr": "Boxing Day : bonbons offerts, Golden Ticket à gagner, animations toute la nuit",
+        "en": "Boxing Day: free sweets, a Golden Ticket to win, entertainment all night",
+        "it": "Boxing Day: caramelle in regalo, un Golden Ticket da vincere, animazione tutta la notte",
+        "es": "Boxing Day: caramelos gratis, un Golden Ticket por ganar, animación toda la noche"
+      },
       "from": null,
       "extra": "",
-      "tag": "Golden Ticket"
+      "tag": {
+        "fr": "Golden Ticket",
+        "en": "Golden Ticket",
+        "it": "Golden Ticket",
+        "es": "Golden Ticket"
+      }
     },
     {
       "slug": "new-year-at-infinity-by-hugo-s",
@@ -41,10 +66,20 @@
       "place": "Infinity by Hugo’s",
       "img": "img/new-year-at-infinity-by-hugo-s.jpg",
       "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-infinity-by-hugo-s/RLAAEAI2",
-      "line": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
+      "line": {
+        "fr": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
+        "en": "Rooftop with views of the St Julian's fireworks · elegant dress code",
+        "it": "Rooftop con vista sui fuochi d'artificio di St Julian's · dress code elegante",
+        "es": "Rooftop con vistas a los fuegos artificiales de St Julian's · dress code elegante"
+      },
       "from": null,
       "extra": "",
-      "tag": "Nouvel An"
+      "tag": {
+        "fr": "Nouvel An",
+        "en": "New Year's Eve",
+        "it": "Capodanno",
+        "es": "Nochevieja"
+      }
     },
     {
       "slug": "toy-room-nye-2027-the-midnight-show",
@@ -55,10 +90,20 @@
       "place": "Toy Room Malta",
       "img": "img/toy-room-nye-2027-the-midnight-show.jpg",
       "link": "https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2",
-      "line": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
+      "line": {
+        "fr": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
+        "en": "Grand theatrical show before midnight, confetti, performances all night",
+        "it": "Grande show teatrale prima di mezzanotte, coriandoli, performance tutta la notte",
+        "es": "Gran show teatral antes de medianoche, confeti, actuaciones toda la noche"
+      },
       "from": null,
       "extra": "",
-      "tag": "Nouvel An"
+      "tag": {
+        "fr": "Nouvel An",
+        "en": "New Year's Eve",
+        "it": "Capodanno",
+        "es": "Nochevieja"
+      }
     },
     {
       "slug": "new-year-at-twentytwo",
@@ -69,10 +114,20 @@
       "place": "Portomaso Business Tower",
       "img": "img/new-year-at-twentytwo.jpg",
       "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-twentytwo/RLAAEAI2",
-      "line": "Le rooftop le plus haut de Malte, DJs internationaux, feux d'artifice",
+      "line": {
+        "fr": "Le rooftop le plus haut de Malte, DJs internationaux, feux d'artifice",
+        "en": "Malta's highest rooftop, international DJs, fireworks",
+        "it": "Il rooftop più alto di Malta, DJ internazionali, fuochi d'artificio",
+        "es": "El rooftop más alto de Malta, DJs internacionales, fuegos artificiales"
+      },
       "from": null,
       "extra": "",
-      "tag": "Nouvel An"
+      "tag": {
+        "fr": "Nouvel An",
+        "en": "New Year's Eve",
+        "it": "Capodanno",
+        "es": "Nochevieja"
+      }
     }
   ],
   "updated": "2026-12-06T18:27+01:00",
