@@ -7,6 +7,7 @@ Si rien n'est trouvé, le fichier existant n'est pas touché.
 """
 import io
 import json
+import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -27,6 +28,22 @@ def parse_date(txt, now):
         if d >= now - timedelta(days=2):
             return d
     return d
+
+
+def event_times(page, url):
+    """Lit 'Door Opening', 'Start' et 'End' sur la page publique de la soirée."""
+    try:
+        res = page.request.get(url, timeout=60000)
+        txt = re.sub(r"<[^>]+>", " ", res.text()) if res.ok else ""
+    except Exception as e:
+        print("horaires", url, e, file=sys.stderr)
+        txt = ""
+    txt = re.sub(r"\s+", " ", txt)
+    out = []
+    for label in ("Start", "End", "Door Opening"):
+        m = re.search(label + r":\s*\w+ (\d{1,2} \w+ \d{4}) / (\d{1,2}:\d{2})", txt)
+        out.append(datetime.strptime(f"{m.group(1)} {m.group(2)}", "%d %B %Y %H:%M").replace(tzinfo=TZ) if m else None)
+    return out[0], out[1], out[2]
 
 
 def main():
@@ -56,10 +73,13 @@ def main():
             ov = overrides.get(slug, {})
             if ov.get("hide"):
                 continue
-            start = parse_date(r["dataEv"], now)
-            end = start.replace(hour=4, minute=0, second=0)  # les soirées finissent à 4h
-            if end <= start:
-                end += timedelta(days=1)
+            start, end, doors = event_times(page, r["urlEv"])
+            if not start:
+                start = parse_date(r["dataEv"], now)
+            if not end or end <= start:
+                end = start.replace(hour=4, minute=0, second=0)  # par défaut : fin à 4h
+                if end <= start:
+                    end += timedelta(days=1)
             if end <= now:
                 continue
             img_rel = f"img/{slug}.jpg"
@@ -79,7 +99,8 @@ def main():
                 "slug": slug,
                 "name": ov.get("name") or r["titleEv"],
                 "start": start.isoformat(),
-                "doors": ov.get("doors"),
+                "end": end.isoformat(),
+                "doors": ov.get("doors") or (doors.strftime("%H:%M") if doors and doors < start else None),
                 "place": r.get("luoEv", ""),
                 "img": img_rel if img_path.exists() else r["tmbLoc"],
                 "link": f"{r['urlEv'].rstrip('/')}/{code}",

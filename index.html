@@ -117,6 +117,7 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:.2s}
 .dots i.on{background:#fff;width:18px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){.st::before{animation:none}}
+.live{margin:0 0 8px;font-size:13px;font-weight:700;color:#7dff9a}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -158,15 +159,16 @@ const TT = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><
 const IG = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="#fff"/></svg>';
 
 let SITE = null, shownKey = null;
+const sig = list => list.map(n => n.key + ":" + n.evs.map(e => e.slug + (Date.now() >= e.t ? "+" : "")).join(",")).join("|");
 
 function nights(){
   const now = Date.now(), map = new Map();
   for(const e of SITE.events || []){
-    const t = new Date(e.start).getTime(), end = endOf(t);
-    if(end <= now) continue;
+    const t = new Date(e.start).getTime(), end = e.end ? new Date(e.end).getTime() : endOf(t);
+    if(end <= now) continue;                       /* un événement terminé disparaît, même si la nuit continue */
     const k = nightKey(t);
     if(!map.has(k)) map.set(k, {key:k, evs:[], first:t, end});
-    const n = map.get(k); n.evs.push({...e, t}); n.first = Math.min(n.first, t); n.end = Math.max(n.end, end);
+    const n = map.get(k); n.evs.push({...e, t, te:end}); n.first = Math.min(n.first, t); n.end = Math.max(n.end, end);
   }
   const list = [...map.values()].sort((a,b) => a.first - b.first);
   list.forEach(n => n.evs.sort((a,b) => a.t - b.t));
@@ -175,13 +177,14 @@ function nights(){
 function label(n){
   const now = Date.now();
   const day = cap(fDay.format(new Date(n.first)));
-  if(n.key === nightKey(now)) return ["Ce soir", day];
-  if(n.key === nightKey(now + 864e5)) return ["Demain soir", day];
+  const dayTime = +fHM.format(new Date(n.first)).slice(0,2) < 17;   /* beach club, après-midi... */
+  if(n.key === nightKey(now)) return [dayTime ? "Aujourd'hui" : "Ce soir", day];
+  if(n.key === nightKey(now + 864e5)) return [dayTime ? "Demain" : "Demain soir", day];
   return [day, ""];
 }
 function status(n){
   const now = Date.now();
-  if(now >= n.first) return "En ce moment · jusqu'à 4h";
+  if(now >= n.first) return "En ce moment · réserve avant la fermeture";
   const m = Math.round((n.first - now)/60000);
   if(m < 60) return `Ça commence dans ${m} min`;
   if(m < 24*60) return `Ça commence dans ${Math.floor(m/60)} h ${String(m%60).padStart(2,"0")}`;
@@ -192,7 +195,8 @@ const slide = (e, big, i) => `<article class="sl">
     <div class="ph"><img src="${esc(e.img)}" alt="Flyer ${esc(e.name)}" decoding="async" ${big && i===0 ? 'fetchpriority="high"' : 'loading="lazy"'}><span class="ph-t">${esc(e.name)}</span>${e.tag?`<span class="hot">${esc(e.tag)}</span>`:''}</div>
     <div class="body">
       <h3>${esc(e.name)}</h3>
-      <p class="meta"><b>${esc(fTime.format(new Date(e.t)))}</b>${e.doors?' · portes '+esc(e.doors):''} · ${esc(e.place)}</p>
+      <p class="meta"><b>${esc(fTime.format(new Date(e.t)))} – ${esc(fTime.format(new Date(e.te)))}</b>${e.doors?' · portes '+esc(e.doors):''}<br>${esc(e.place)}</p>
+      ${Date.now() >= e.t ? `<p class="live">Ouvert maintenant · jusqu'à ${esc(fTime.format(new Date(e.te)))}</p>` : ''}
       ${e.line?`<p class="line">${esc(e.line)}</p>`:''}
       <a class="btn${big && i===0 ? ' pulse' : ''}" href="${esc(e.link)}" rel="noopener">Réserver ma place →</a>
     </div></article>`;
@@ -207,7 +211,7 @@ const row = (n, big) => {
 
 function render(){
   const list = nights();
-  shownKey = list[0] ? list[0].key : null;
+  shownKey = sig(list);
   const top = $("tonight"), later = $("later");
   if(!list.length){
     top.innerHTML = '<p class="meta">Les prochaines soirées arrivent très vite. Suis-moi pour ne rien rater.</p>';
@@ -242,7 +246,7 @@ function start(site){
   render();
   setInterval(() => {
     const list = nights();
-    if((list[0] ? list[0].key : null) !== shownKey) render();   /* à 4h on passe à la nuit suivante */
+    if(sig(list) !== shownKey) render();   /* fin d'un événement, ouverture, ou 4h : on met à jour */
     else if($("st") && list[0]) $("st").textContent = status(list[0]);
   }, 30000);
 }
