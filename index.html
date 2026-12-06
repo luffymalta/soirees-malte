@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" as="fetch" href="data/site.json" crossorigin>
 <link rel="apple-touch-icon" href="avatar.jpg">
 <title>Soirées Malte · Réserve ta place</title>
 <meta property="og:title" content="Soirées Malte · Réserve ta place">
@@ -248,7 +247,7 @@ function start(site){
   }, 30000);
 }
 if(window.SITE) start(window.SITE);
-else fetch("data/site.json",{cache:"no-store"}).then(r=>r.json()).then(start)
+else fetch("data/site.json?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(r=>r.json()).then(start)
   .catch(() => { $("tonight").innerHTML = '<p class="meta">Impossible de charger les soirées, réessaie dans un instant.</p>'; });
 }
 </script>
