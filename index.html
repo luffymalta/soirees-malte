@@ -35,7 +35,7 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .head p{margin:4px 0 0;color:var(--mute);font-size:14px}
 .trust{display:flex;justify-content:safe center;gap:6px;margin:12px -14px 0;padding:0 14px;list-style:none;overflow-x:auto;scrollbar-width:none}
 .trust::-webkit-scrollbar{display:none}
-.trust li{flex:none;white-space:nowrap;font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04)}
+.trust li{flex:none;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gold);border-color:rgba(245,196,81,.45)!important;background:rgba(245,196,81,.08)!important;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04)}
 .cd{margin:16px 0 4px;padding:12px;border-radius:18px;background:linear-gradient(135deg,var(--red),var(--red2));text-align:center;box-shadow:0 12px 40px rgba(225,6,0,.3)}
 .cd p{margin:0 0 6px;font-weight:700;font-size:13px}
 .cdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -179,9 +179,9 @@ html{scroll-padding-top:12px}
 <main class="wrap">
   <header class="head">
     <div class="av"><img src="avatar.jpg" alt="Luffy" width="90" height="90"></div>
-    <h1 id="nm">Luffy · Malte</h1>
-    <p id="tg">Les meilleures soirées de Malte. Tu réserves ici, je m'occupe du reste.</p>
-    <ul class="trust"><li data-t="official">Billetterie officielle</li></ul>
+    <h1 id="nm">Luffy · Malta</h1>
+    <p id="tg">Réserve tes soirées aux meilleurs prix</p>
+    <ul class="trust"><li data-t="official">BILLETTERIE OFFICIELLE</li></ul>
   </header>
 
   <section class="night blk" id="tonight" aria-live="polite"></section>
@@ -206,7 +206,7 @@ html{scroll-padding-top:12px}
 {
 /* ====== Traductions ====== */
 const I18N = {
-  fr:{loc:"fr-FR", official:"Billetterie officielle", tonight:"Ce soir", today:"Aujourd'hui", tomorrowNight:"Demain soir", tomorrow:"Demain", soon:"À venir",
+  fr:{loc:"fr-FR", official:"BILLETTERIE OFFICIELLE", tonight:"Ce soir", today:"Aujourd'hui", tomorrowNight:"Demain soir", tomorrow:"Demain", soon:"À venir",
       live:"En ce moment · réserve avant la fermeture", inMin:"Ça commence dans {m} min", inH:"Ça commence dans {h} h {mm}", inD:"Dans {d} jour", inDs:"Dans {d} jours",
       book:"Réserver ma place →", bookShort:"Réserver →", doors:"portes", openNow:"Ouvert maintenant · jusqu'à {t}",
       top:"Top 10", topSub:"Les incontournables de Malte", calTitle:"Tu viens quand ?", calSub:"Choisis tes dates, je te montre tout ce qui se passe pendant ton séjour.",
@@ -214,7 +214,7 @@ const I18N = {
       empty:"Rien n'est encore publié sur ces dates. Les événements apparaissent ici dès qu'ils sont annoncés", emptyDm:", ou <a href=\"{u}\" rel=\"noopener\">envoie-moi un DM</a> pour savoir ce qui se prépare",
       all:"Toutes les prochaines soirées", socials:"Mes réseaux", ask:"Des questions ? Envoie-moi un DM.", dm:"Envoyer un DM", ig:"Écris-moi sur Instagram", tt:"Mes vidéos sur TikTok",
       none:"Les prochaines soirées arrivent très vite. Suis-moi pour ne rien rater.", err:"Impossible de charger les soirées, réessaie dans un instant.", prev:"Soirée précédente", next:"Soirée suivante", title:"Soirées Malte · Réserve ta place"},
-  en:{loc:"en-GB", official:"Official ticketing", tonight:"Tonight", today:"Today", tomorrowNight:"Tomorrow night", tomorrow:"Tomorrow", soon:"Coming up",
+  en:{loc:"en-GB", official:"OFFICIAL TICKETING", tonight:"Tonight", today:"Today", tomorrowNight:"Tomorrow night", tomorrow:"Tomorrow", soon:"Coming up",
       live:"Happening now · book before closing", inMin:"Starts in {m} min", inH:"Starts in {h} h {mm}", inD:"In {d} day", inDs:"In {d} days",
       book:"Book my spot →", bookShort:"Book →", doors:"doors", openNow:"Open now · until {t}",
       top:"Top 10", topSub:"Malta's must-dos", calTitle:"When are you coming?", calSub:"Pick your dates and I'll show you everything happening during your stay.",
@@ -222,7 +222,7 @@ const I18N = {
       empty:"Nothing is published for these dates yet. Events show up here as soon as they're announced", emptyDm:", or <a href=\"{u}\" rel=\"noopener\">send me a DM</a> to find out what's coming",
       all:"All upcoming parties", socials:"My socials", ask:"Questions? Send me a DM.", dm:"Send a DM", ig:"Message me on Instagram", tt:"My TikTok videos",
       none:"New parties are coming very soon. Follow me so you don't miss them.", err:"Couldn't load the parties, please try again in a moment.", prev:"Previous party", next:"Next party", title:"Malta parties · Book your spot"},
-  it:{loc:"it-IT", official:"Biglietteria ufficiale", tonight:"Stasera", today:"Oggi", tomorrowNight:"Domani sera", tomorrow:"Domani", soon:"In arrivo",
+  it:{loc:"it-IT", official:"BIGLIETTERIA UFFICIALE", tonight:"Stasera", today:"Oggi", tomorrowNight:"Domani sera", tomorrow:"Domani", soon:"In arrivo",
       live:"In corso · prenota prima della chiusura", inMin:"Inizia tra {m} min", inH:"Inizia tra {h} h {mm}", inD:"Tra {d} giorno", inDs:"Tra {d} giorni",
       book:"Prenota il mio posto →", bookShort:"Prenota →", doors:"apertura", openNow:"Aperto ora · fino alle {t}",
       top:"Top 10", topSub:"Da non perdere a Malta", calTitle:"Quando arrivi?", calSub:"Scegli le tue date e ti mostro tutto quello che succede durante il tuo soggiorno.",
@@ -230,7 +230,7 @@ const I18N = {
       empty:"Non c'è ancora niente di pubblicato per queste date. Gli eventi appaiono qui appena vengono annunciati", emptyDm:", oppure <a href=\"{u}\" rel=\"noopener\">mandami un DM</a> per sapere cosa si prepara",
       all:"Tutte le prossime serate", socials:"I miei social", ask:"Domande? Mandami un DM.", dm:"Manda un DM", ig:"Scrivimi su Instagram", tt:"I miei video su TikTok",
       none:"Le prossime serate arrivano prestissimo. Seguimi per non perderle.", err:"Impossibile caricare le serate, riprova tra un attimo.", prev:"Serata precedente", next:"Serata successiva", title:"Serate a Malta · Prenota il tuo posto"},
-  es:{loc:"es-ES", official:"Venta oficial de entradas", tonight:"Esta noche", today:"Hoy", tomorrowNight:"Mañana por la noche", tomorrow:"Mañana", soon:"Próximamente",
+  es:{loc:"es-ES", official:"ENTRADAS OFICIALES", tonight:"Esta noche", today:"Hoy", tomorrowNight:"Mañana por la noche", tomorrow:"Mañana", soon:"Próximamente",
       live:"Ahora mismo · reserva antes del cierre", inMin:"Empieza en {m} min", inH:"Empieza en {h} h {mm}", inD:"En {d} día", inDs:"En {d} días",
       book:"Reservar mi plaza →", bookShort:"Reservar →", doors:"puertas", openNow:"Abierto ahora · hasta las {t}",
       top:"Top 10", topSub:"Imprescindibles de Malta", calTitle:"¿Cuándo vienes?", calSub:"Elige tus fechas y te enseño todo lo que pasa durante tu estancia.",
