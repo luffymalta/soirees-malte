@@ -391,7 +391,7 @@ function start(site){
   if(site.instagram){ const h = String(site.instagram).replace(/^@/,''); c += `<a class="alt" href="https://instagram.com/${encodeURIComponent(h)}" rel="noopener">${IG} Écris-moi sur Instagram <em>@${esc(h)}</em></a>`; }
   if(site.tiktok){ const h = String(site.tiktok).replace(/^@/,''); c += `<a class="alt" href="https://www.tiktok.com/@${encodeURIComponent(h)}" rel="noopener">${TT} Mes vidéos sur TikTok <em>@${esc(h)}</em></a>`; }
   const ig = site.instagram ? String(site.instagram).replace(/^@/,'') : '';
-  const dm = ig ? `<p class="dmq">Des questions ? Envoie-moi un DM, je réponds vite.</p><a class="dm" href="https://ig.me/m/${encodeURIComponent(ig)}" rel="noopener">${IG.replace(/#fff/g,'#000')} Envoyer un DM</a>` : '';
+  const dm = ig ? `<p class="dmq">Des questions ? Envoie-moi un DM.</p><a class="dm" href="https://ig.me/m/${encodeURIComponent(ig)}" rel="noopener">${IG.replace(/#fff/g,'#000')} Envoyer un DM</a>` : '';
   if(c) $("contact").innerHTML = '<h2 class="sec">Mes réseaux</h2>' + dm + c;
   render();
   initTabs();
