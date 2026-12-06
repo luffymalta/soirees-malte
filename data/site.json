@@ -31,19 +31,6 @@
       "tag": "Golden Ticket"
     },
     {
-      "slug": "toy-room-nye-2027-the-midnight-show",
-      "name": "Toy Room NYE · The Midnight Show",
-      "start": "2026-12-31T21:00:00+01:00",
-      "doors": null,
-      "place": "Toy Room Malta",
-      "img": "img/toy-room-nye-2027-the-midnight-show.jpg",
-      "link": "https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2",
-      "line": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
-      "from": null,
-      "extra": "",
-      "tag": "Nouvel An"
-    },
-    {
       "slug": "new-year-at-infinity-by-hugo-s",
       "name": "New Year at Infinity by Hugo's",
       "start": "2026-12-31T21:00:00+01:00",
@@ -52,6 +39,19 @@
       "img": "img/new-year-at-infinity-by-hugo-s.jpg",
       "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-infinity-by-hugo-s/RLAAEAI2",
       "line": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
+      "from": null,
+      "extra": "",
+      "tag": "Nouvel An"
+    },
+    {
+      "slug": "toy-room-nye-2027-the-midnight-show",
+      "name": "Toy Room NYE · The Midnight Show",
+      "start": "2026-12-31T21:00:00+01:00",
+      "doors": null,
+      "place": "Toy Room Malta",
+      "img": "img/toy-room-nye-2027-the-midnight-show.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2",
+      "line": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
       "from": null,
       "extra": "",
       "tag": "Nouvel An"
@@ -70,5 +70,5 @@
       "tag": "Nouvel An"
     }
   ],
-  "updated": "2026-12-06T18:16+01:00"
+  "updated": "2026-12-06T18:17+01:00"
 }
