@@ -121,11 +121,12 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .dates input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0 0}
 .dates label{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:13px;font-weight:700;color:var(--mute);min-width:0;text-align:center}
-.dates input{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:50px;margin:0;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#1d0f11;color:#fff;font:600 16px Inter,sans-serif;color-scheme:dark;text-align:center;text-align-last:center;position:relative}
-.dates input::-webkit-date-and-time-value{text-align:center;margin:0}
+.dates input{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:50px;line-height:50px;margin:0;padding:0 12px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line);background:#1d0f11;color:#fff;font:600 16px Inter,sans-serif;color-scheme:dark;text-align:center;text-align-last:center;position:relative}
+.dates input::-webkit-date-and-time-value{text-align:center;margin:0;min-height:1.4em;line-height:1.4em}
 .dates input::-webkit-calendar-picker-indicator{position:absolute;right:10px;padding:0;margin:0;filter:invert(1);opacity:.6}
 .dates input::-webkit-datetime-edit{display:inline-block;padding:0}
-hr.thin{border:0;border-top:1px solid rgba(255,255,255,.1);margin:20px 0 4px}
+hr.thin{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0 4px}
+#stay{margin-top:4px}
 #cal .night{margin-top:18px}
 #cal .night .nh h2{font-size:24px}
 @media(max-width:340px){.dates{grid-template-columns:minmax(0,1fr)}}
@@ -193,8 +194,9 @@ html{scroll-padding-top:12px}
       <label><span data-t="arrival">Arrivée</span><input type="date" id="d1"></label>
       <label><span data-t="departure">Départ</span><input type="date" id="d2"></label>
     </div>
+    <div id="stay" aria-live="polite"></div>
     <hr class="thin">
-    <div id="cal" aria-live="polite"></div>
+    <div id="cal"></div>
   </section>
 
   <div class="blk" id="contact"></div>
@@ -371,20 +373,35 @@ function initCal(){
   const d1 = $("d1"), d2 = $("d2"), today = fKey.format(new Date()), evs = upcoming();
   const last = evs.length ? evs[evs.length-1].key : today;
   d1.min = d2.min = today;
-  d1.value = today; d2.value = last > addDays(today, 6) ? last : addDays(today, 6);   /* par défaut : tout ce qui est publié */
-  d1.addEventListener("change", () => { if(d2.value < d1.value) d2.value = d1.value; renderCal(); });
-  d2.addEventListener("change", () => { if(d2.value < d1.value) d1.value = d2.value; renderCal(); });
+  d1.value = today; d2.value = addDays(today, 6);   /* par défaut : les 7 prochains jours */
+  if(evs.length && evs[0].key > d2.value){ d1.value = evs[0].key; d2.value = addDays(evs[0].key, 6); }   /* rien cette semaine : la semaine du prochain événement */
+  d1.addEventListener("change", () => { if(d2.value < d1.value) d2.value = d1.value; renderStay(); });
+  d2.addEventListener("change", () => { if(d2.value < d1.value) d1.value = d2.value; renderStay(); });
   renderCal();
 }
-function renderCal(){
-  const d1 = $("d1").value, d2 = $("d2").value, box = $("cal");
+function renderStay(){
+  const d1 = $("d1").value, d2 = $("d2").value, box = $("stay");
   if(!d1 || !d2) return;
-  const evs = upcoming().filter(e => e.key >= d1 && e.key <= d2), n = evs.length;
-  if(!n){
+  const evs = upcoming().filter(e => e.key >= d1 && e.key <= d2);
+  if(!evs.length){
     const ig = igHandle();
     box.innerHTML = `<div class="empty">${esc(t("empty"))}${ig ? t("emptyDm",{u:"https://ig.me/m/"+encodeURIComponent(ig)}) : ''}.</div>`;
     return;
   }
+  const days = [];
+  evs.forEach(e => { let d = days.find(x => x.key === e.key); if(!d) days.push(d = {key:e.key, t:e.t, evs:[]}); d.evs.push(e); });
+  box.innerHTML = days.map(d => `<section class="cday"><h3>${esc(cap(fDay.format(new Date(d.t))))}</h3>
+    ${d.evs.map(e => `<article class="ce">
+      <div class="th"><img src="${esc(e.img)}" alt="" loading="lazy" decoding="async"></div>
+      <div><h4>${esc(e.name)}</h4>
+        <p class="meta"><b>${esc(hours(e))}</b><br>${esc(e.place)}</p>
+        <a class="btn" href="${esc(e.link)}" rel="noopener">${esc(t("bookShort"))}</a></div>
+    </article>`).join('')}</section>`).join('');
+  box.querySelectorAll('img').forEach(im => im.addEventListener('error', () => im.remove()));
+}
+function renderCal(){
+  renderStay();
+  const box = $("cal"), evs = upcoming();
   const fWd = new Intl.DateTimeFormat(I18N[LANG].loc, {weekday:"long", timeZone:"UTC"});
   box.innerHTML = [1,2,3,4,5,6,0].map(wd => {
     const list = evs.filter(e => new Date(e.key + "T12:00:00Z").getUTCDay() === wd);
