@@ -1,0 +1,115 @@
+"""Met à jour data/site.json avec les soirées publiques de l'organisateur sur GetYourTickets.
+
+Ouvre la page publique de l'organisateur dans un navigateur headless, lit la liste
+des soirées qu'elle charge, ajoute le code affilié à chaque lien, télécharge les
+flyers dans img/ et fusionne les textes écrits à la main dans config.json.
+Si rien n'est trouvé, le fichier existant n'est pas touché.
+"""
+import io
+import json
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+TZ = ZoneInfo("Europe/Malta")
+BASE = "https://www.getyourtickets.com"
+
+
+def parse_date(txt, now):
+    """'Saturday 19 December 23:00' -> datetime (année déduite)."""
+    for year in (now.year, now.year + 1):
+        d = datetime.strptime(f"{txt} {year}", "%A %d %B %H:%M %Y").replace(tzinfo=TZ)
+        if d >= now - timedelta(days=2):
+            return d
+    return d
+
+
+def main():
+    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    code = cfg["affiliate_code"]
+    overrides = cfg.get("events", {})
+    now = datetime.now(TZ)
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(locale="en-GB")
+        with page.expect_response(lambda r: "getEvSearch" in r.url, timeout=60000) as info:
+            page.goto(f"{BASE}/organized/{cfg['organizer']}", wait_until="domcontentloaded")
+        data = info.value.json()
+
+        records, seen = [], set()
+        for cat in (data.get("records", {}).get("categorie") or {}).values():
+            for r in cat.get("records", []):
+                if r["urlEv"] not in seen:
+                    seen.add(r["urlEv"])
+                    records.append(r)
+
+        events = []
+        (ROOT / "img").mkdir(exist_ok=True)
+        for r in records:
+            slug = r["urlEv"].rstrip("/").split("/")[-1]
+            ov = overrides.get(slug, {})
+            if ov.get("hide"):
+                continue
+            start = parse_date(r["dataEv"], now)
+            if start < now - timedelta(hours=6):
+                continue
+            img_rel = f"img/{slug}.jpg"
+            img_path = ROOT / img_rel
+            if not img_path.exists():
+                for src in (r["tmbLoc"].replace("_400.", "_1920."), r["tmbLoc"]):
+                    try:
+                        res = page.request.get(src, timeout=60000)
+                        if res.ok:
+                            im = Image.open(io.BytesIO(res.body())).convert("RGB")
+                            im.thumbnail((900, 1400))
+                            im.save(img_path, quality=80, optimize=True)
+                            break
+                    except Exception as e:  # image manquante : la carte affiche le titre
+                        print("image", slug, e, file=sys.stderr)
+            events.append({
+                "slug": slug,
+                "name": ov.get("name") or r["titleEv"],
+                "start": start.isoformat(),
+                "doors": ov.get("doors"),
+                "place": r.get("luoEv", ""),
+                "img": img_rel if img_path.exists() else r["tmbLoc"],
+                "link": f"{r['urlEv'].rstrip('/')}/{code}",
+                "line": ov.get("line", ""),
+                "from": ov.get("from"),
+                "extra": ov.get("extra", ""),
+                "tag": ov.get("tag", ""),
+            })
+        browser.close()
+
+    if not events:
+        print("Aucune soirée trouvée : site.json laissé tel quel.", file=sys.stderr)
+        sys.exit(1)
+
+    events.sort(key=lambda e: e["start"])
+    site = {k: cfg.get(k, "") for k in ("name", "tagline", "instagram", "tiktok")}
+    site["events"] = events
+    site["updated"] = now.isoformat(timespec="minutes")
+    out = ROOT / "data" / "site.json"
+    out.parent.mkdir(exist_ok=True)
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    old.pop("updated", None)
+    if {k: v for k, v in site.items() if k != "updated"} == old:
+        print("Rien de nouveau.")
+        return
+    out.write_text(json.dumps(site, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    used = {Path(e["img"]).name for e in events}
+    for f in (ROOT / "img").glob("*.jpg"):
+        if f.name not in used:
+            f.unlink()
+    print(f"{len(events)} soirées publiées.")
+
+
+if __name__ == "__main__":
+    main()

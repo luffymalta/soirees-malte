@@ -1,0 +1,41 @@
+{
+  "organizer": "life-events-ltd",
+  "affiliate_code": "RLAAEAI2",
+  "name": "Maxence · Life Events Malta",
+  "tagline": "Les meilleures soirées de Malte. Tu réserves ici, je m'occupe du reste.",
+  "instagram": "luffy.malta",
+  "events": {
+    "naugty-xmas-toyroom": {
+      "name": "Naughty Xmas",
+      "line": "Le Grinch prend Toy Room : show de batterie live, danseuses, surprises",
+      "tag": "Spécial Noël"
+    },
+    "frank-the-chocolate-factory-toyroom": {
+      "name": "Frank & the Chocolate Factory",
+      "line": "Boxing Day : bonbons offerts, Golden Ticket à gagner, animations toute la nuit",
+      "tag": "Golden Ticket"
+    },
+    "toy-room-nye-2027-the-midnight-show": {
+      "name": "Toy Room NYE · The Midnight Show",
+      "line": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
+      "from": 35,
+      "extra": "VIP 100 € avec finger food de 21:30 à 23:30",
+      "tag": "Nouvel An"
+    },
+    "new-year-at-infinity-by-hugo-s": {
+      "name": "New Year at Infinity by Hugo's",
+      "line": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
+      "from": 60,
+      "extra": "Buffet + soirée : 150 €",
+      "tag": "Nouvel An",
+      "doors": "20:00"
+    },
+    "new-year-at-twentytwo": {
+      "name": "New Year at Twenty Two",
+      "line": "Le rooftop le plus haut de Malte, DJs internationaux, feux d'artifice",
+      "from": 50,
+      "tag": "Nouvel An"
+    }
+  },
+  "tiktok": "luffy.malta"
+}

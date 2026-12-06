@@ -1,0 +1,74 @@
+{
+  "name": "Maxence · Life Events Malta",
+  "tagline": "Les meilleures soirées de Malte. Tu réserves ici, je m'occupe du reste.",
+  "instagram": "luffy.malta",
+  "events": [
+    {
+      "slug": "naugty-xmas-toyroom",
+      "name": "Naughty Xmas",
+      "start": "2026-12-19T23:00:00+01:00",
+      "doors": null,
+      "place": "Toy Room Malta",
+      "img": "https://www.getyourtickets.com/uploadFiles/pEventi/cd4c1e050f8f7bbe9d643ef0d5052f09/kvu5yqyg_1795512791_1920.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/naugty-xmas-toyroom/RLAAEAI2",
+      "line": "Le Grinch prend Toy Room : show de batterie live, danseuses, surprises",
+      "from": null,
+      "extra": "",
+      "tag": "Spécial Noël"
+    },
+    {
+      "slug": "frank-the-chocolate-factory-toyroom",
+      "name": "Frank & the Chocolate Factory",
+      "start": "2026-12-26T23:00:00+01:00",
+      "doors": null,
+      "place": "Toy Room Malta",
+      "img": "https://www.getyourtickets.com/uploadFiles/pEventi/c5c77a556c945444e12b44d772a9059a/eusc2yew_1795513391_1920.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/frank-the-chocolate-factory-toyroom/RLAAEAI2",
+      "line": "Boxing Day : bonbons offerts, Golden Ticket à gagner, animations toute la nuit",
+      "from": null,
+      "extra": "",
+      "tag": "Golden Ticket"
+    },
+    {
+      "slug": "new-year-at-infinity-by-hugo-s",
+      "name": "New Year at Infinity by Hugo's",
+      "start": "2026-12-31T21:00:00+01:00",
+      "doors": "20:00",
+      "place": "Infinity by Hugo’s",
+      "img": "img/new-year-at-infinity-by-hugo-s.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-infinity-by-hugo-s/RLAAEAI2",
+      "line": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
+      "from": 60,
+      "extra": "Buffet + soirée : 150 €",
+      "tag": "Nouvel An"
+    },
+    {
+      "slug": "toy-room-nye-2027-the-midnight-show",
+      "name": "Toy Room NYE · The Midnight Show",
+      "start": "2026-12-31T21:00:00+01:00",
+      "doors": null,
+      "place": "Toy Room Malta",
+      "img": "img/toy-room-nye-2027-the-midnight-show.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2",
+      "line": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
+      "from": 35,
+      "extra": "VIP 100 € avec finger food de 21:30 à 23:30",
+      "tag": "Nouvel An"
+    },
+    {
+      "slug": "new-year-at-twentytwo",
+      "name": "New Year at Twenty Two",
+      "start": "2026-12-31T22:30:00+01:00",
+      "doors": null,
+      "place": "Portomaso Business Tower",
+      "img": "img/new-year-at-twentytwo.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-twentytwo/RLAAEAI2",
+      "line": "Le rooftop le plus haut de Malte, DJs internationaux, feux d'artifice",
+      "from": 50,
+      "extra": "",
+      "tag": "Nouvel An"
+    }
+  ],
+  "updated": "2026-12-06T17:45+01:00",
+  "tiktok": "luffy.malta"
+}

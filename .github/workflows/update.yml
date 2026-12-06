@@ -1,0 +1,58 @@
+name: Mise à jour des soirées
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 7h heure de Malte
+    - cron: "0 16 * * *"  # 17h heure de Malte
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+
+      - name: Lire les soirées sur GetYourTickets
+        run: python scripts/update.py
+
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "soirees-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data img
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise à jour des soirées"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
