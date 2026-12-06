@@ -57,7 +57,10 @@ def main():
             if ov.get("hide"):
                 continue
             start = parse_date(r["dataEv"], now)
-            if start < now - timedelta(hours=6):
+            end = start.replace(hour=4, minute=0, second=0)  # les soirées finissent à 4h
+            if end <= start:
+                end += timedelta(days=1)
+            if end <= now:
                 continue
             img_rel = f"img/{slug}.jpg"
             img_path = ROOT / img_rel

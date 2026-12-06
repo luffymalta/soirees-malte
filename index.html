@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="avatar.jpg">
 <title>Soirées Malte · Réserve ta place</title>
 <meta property="og:title" content="Soirées Malte · Réserve ta place">
-<meta property="og:description" content="Toy Room, Hugo's, Twenty Two : réserve tes soirées à Malte en 30 secondes.">
+<meta property="og:description" content="Les soirées de ce soir à Malte : réserve ta place en 30 secondes.">
 <meta property="og:image" content="img/new-year-at-infinity-by-hugo-s.jpg">
 <meta name="theme-color" content="#0b0607">
 <meta name="description" content="Réserve tes soirées à Malte : Nouvel An, clubs de Paceville, rooftops.">
@@ -82,6 +82,40 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .bar small{display:block;font-weight:500;font-size:12.5px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .bar .btn{flex-direction:column;gap:0;line-height:1.2;padding:6px 12px}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
+.night{margin:16px 0 0}
+.nh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.nh h2{font:400 28px/1.05 Anton,sans-serif;margin:0}
+.nh span{color:var(--mute);font-size:14px}
+.st{display:inline-flex;align-items:center;gap:8px;margin:6px 0 4px;font-weight:700;font-size:14px;color:#fff;background:var(--red);padding:5px 11px;border-radius:99px}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+#later .night .nh h2{font-size:22px}
+#later .night{margin-top:18px}
+.rail-w{position:relative;margin:8px -14px 0}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 14px 10px;scroll-padding:0 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.sl{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.rail:not(.big) .sl{flex-basis:62%}
+.rail .sl:only-child{flex-basis:100%}
+.sl .ph{aspect-ratio:4/5;max-height:none;padding:16px}
+.sl .ph-t{font-size:26px}
+.sl .hot{top:10px;right:10px}
+.sl .body{padding:12px 12px 14px;display:flex;flex-direction:column;flex:1}
+.sl .body::before{left:10px;right:10px}
+.sl h3{font:400 21px/1.1 Anton,sans-serif;margin:0}
+.rail:not(.big) .sl h3{font-size:18px}
+.sl .meta{margin:4px 0 6px;font-size:13.5px}
+.sl .line{font-size:13.5px;color:#eee;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sl .btn{margin-top:auto;min-height:48px;font-size:16px}
+.rail:not(.big) .sl .btn{font-size:15px}
+.nav{display:none;position:absolute;top:38%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.nav.prev{left:6px}.nav.next{right:6px}
+@media(hover:hover){.nav{display:block}}
+.dots{display:flex;justify-content:center;gap:6px;margin:2px 0 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:.2s}
+.dots i.on{background:#fff;width:18px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.st::before{animation:none}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -95,87 +129,125 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
     <ul class="trust"><li>Billets officiels</li><li>Paiement sécurisé</li><li>Billet par email</li></ul>
   </header>
 
-  <section class="cd" id="cd" aria-label="Compte à rebours" hidden>
-    <p id="cd-t">Prochaine soirée dans</p>
-    <div class="cdg"><div><b id="cd-d">00</b><small>jours</small></div><div><b id="cd-h">00</b><small>heures</small></div><div><b id="cd-m">00</b><small>min</small></div><div><b id="cd-s">00</b><small>sec</small></div></div>
-  </section>
-
-  <h2 class="sec">Prochaines soirées</h2>
-  <div id="events"></div>
+  <section class="night" id="tonight" aria-live="polite"></section>
+  <div id="later"></div>
 
   <div id="contact"></div>
   <p class="foot">En partenariat avec Life Events Malta · Paceville, St Julian's<br><span id="upd"></span></p>
 </main>
-<div class="bar" id="bar" aria-hidden="true"><a class="btn" id="bar-a" href="#" rel="noopener" tabindex="-1">Réserver ma place →<small id="bar-n"></small></a></div>
 
 <script>
 {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
-const fmt = new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Malta"});
-const fmtD = new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Malta"});
+const TZ = "Europe/Malta";
+const fDay = new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:TZ});
+const fTime = new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:TZ});
+const fKey = new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:TZ});
+const fHM = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:TZ});
 const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const END_H = 4;              /* les soirées finissent à 4h */
+const SHIFT = 6*3600e3;       /* une soirée qui commence après minuit compte pour la veille */
+const nightKey = t => fKey.format(new Date(t - SHIFT));
+/* fin d'une soirée : le prochain 4h qui suit son début */
+const endOf = t => { const [h,m] = fHM.format(new Date(t)).split(":").map(Number);
+  let hrs = (END_H - h + 24) % 24; if(hrs === 0) hrs = 24;
+  return t + hrs*3600e3 - m*60e3; };
 const TT = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.6 2h-3.3v13.1a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.9a6.3 6.3 0 1 0 5.3 6.2V8.4a7.9 7.9 0 0 0 4.4 1.4V6.5A4.6 4.6 0 0 1 16.6 2Z"/></svg>';
 const IG = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="#fff"/></svg>';
 
-function render(site){
+let SITE = null, shownKey = null;
+
+function nights(){
+  const now = Date.now(), map = new Map();
+  for(const e of SITE.events || []){
+    const t = new Date(e.start).getTime(), end = endOf(t);
+    if(end <= now) continue;
+    const k = nightKey(t);
+    if(!map.has(k)) map.set(k, {key:k, evs:[], first:t, end});
+    const n = map.get(k); n.evs.push({...e, t}); n.first = Math.min(n.first, t); n.end = Math.max(n.end, end);
+  }
+  const list = [...map.values()].sort((a,b) => a.first - b.first);
+  list.forEach(n => n.evs.sort((a,b) => a.t - b.t));
+  return list;
+}
+function label(n){
+  const now = Date.now();
+  const day = cap(fDay.format(new Date(n.first)));
+  if(n.key === nightKey(now)) return ["Ce soir", day];
+  if(n.key === nightKey(now + 864e5)) return ["Demain soir", day];
+  return [day, ""];
+}
+function status(n){
+  const now = Date.now();
+  if(now >= n.first) return "En ce moment · jusqu'à 4h";
+  const m = Math.round((n.first - now)/60000);
+  if(m < 60) return `Ça commence dans ${m} min`;
+  if(m < 24*60) return `Ça commence dans ${Math.floor(m/60)} h ${String(m%60).padStart(2,"0")}`;
+  const d = Math.round(m/1440);
+  return `Dans ${d} jour${d>1?'s':''}`;
+}
+const slide = (e, big, i) => `<article class="sl">
+    <div class="ph"><img src="${esc(e.img)}" alt="Flyer ${esc(e.name)}" decoding="async" ${big && i===0 ? 'fetchpriority="high"' : 'loading="lazy"'}><span class="ph-t">${esc(e.name)}</span>${e.tag?`<span class="hot">${esc(e.tag)}</span>`:''}</div>
+    <div class="body">
+      <h3>${esc(e.name)}</h3>
+      <p class="meta"><b>${esc(fTime.format(new Date(e.t)))}</b>${e.doors?' · portes '+esc(e.doors):''} · ${esc(e.place)}</p>
+      ${e.line?`<p class="line">${esc(e.line)}</p>`:''}
+      <a class="btn${big && i===0 ? ' pulse' : ''}" href="${esc(e.link)}" rel="noopener">Réserver ma place →</a>
+    </div></article>`;
+const row = (n, big) => {
+  const [t, sub] = label(n);
+  return `<div class="nh"><h2>${esc(t)}</h2>${sub?`<span>${esc(sub)}</span>`:''}</div>
+  ${big?`<p class="st" id="st">${esc(status(n))}</p>`:''}
+  <div class="rail-w"><div class="rail${big?' big':''}" tabindex="0" aria-label="Soirées : ${esc(t)}">${n.evs.map((e,i)=>slide(e,big,i)).join('')}</div>
+  ${n.evs.length>1?`<button class="nav prev" type="button" aria-label="Soirée précédente">‹</button><button class="nav next" type="button" aria-label="Soirée suivante">›</button>`:''}</div>
+  ${big && n.evs.length>1?`<div class="dots">${n.evs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}`;
+};
+
+function render(){
+  const list = nights();
+  shownKey = list[0] ? list[0].key : null;
+  const top = $("tonight"), later = $("later");
+  if(!list.length){
+    top.innerHTML = '<p class="meta">Les prochaines soirées arrivent très vite. Suis-moi pour ne rien rater.</p>';
+    later.innerHTML = ''; return;
+  }
+  top.innerHTML = row(list[0], true);
+  later.innerHTML = list.length > 1 ? '<h2 class="sec">Les soirées suivantes</h2>' + list.slice(1).map(n => `<section class="night">${row(n,false)}</section>`).join('') : '';
+  document.querySelectorAll('.ph img').forEach(im => im.addEventListener('error', () => im.remove()));
+  document.querySelectorAll('.rail-w').forEach(w => {
+    const r = w.querySelector('.rail');
+    const step = d => { const s = r.querySelector('.sl'); r.scrollBy({left: d*(s.offsetWidth+12), behavior:"smooth"}); };
+    w.querySelector('.prev')?.addEventListener('click', () => step(-1));
+    w.querySelector('.next')?.addEventListener('click', () => step(1));
+    r.addEventListener('keydown', ev => { if(ev.key==="ArrowRight"){step(1);ev.preventDefault()} if(ev.key==="ArrowLeft"){step(-1);ev.preventDefault()} });
+  });
+  const r = top.querySelector('.rail'), dots = top.querySelectorAll('.dots i');
+  if(r && dots.length) r.addEventListener('scroll', () => {
+    const s = r.querySelector('.sl'), i = Math.round(r.scrollLeft / (s.offsetWidth + 12));
+    dots.forEach((d,j) => d.classList.toggle('on', j === i));
+  }, {passive:true});
+}
+
+function start(site){
+  SITE = site;
   if(site.name) $("nm").textContent = site.name;
   if(site.tagline) $("tg").textContent = site.tagline;
-  const now = Date.now();
-  const evs = (site.events||[]).filter(e => new Date(e.start).getTime() > now - 6*3600e3);
-  const box = $("events");
-  if(!evs.length){ box.innerHTML = '<p class="meta">Les prochaines soirées arrivent très vite. Écris-moi pour être prévenu.</p>'; }
-  else box.innerHTML = evs.map((e,i) => `<article class="tk" data-i="${i}">
-    <div class="ph"><img src="${esc(e.img)}" alt="Flyer ${esc(e.name)}" decoding="async" ${i?'loading="lazy"':'fetchpriority="high"'}><span class="ph-t">${esc(e.name)}</span></div>
-    ${e.from?`<span class="badge">Dès ${esc(e.from)} €</span>`:''}${e.tag?`<span class="hot">${esc(e.tag)}</span>`:''}
-    <div class="body">
-      <h2>${esc(e.name)}</h2>
-      <p class="meta"><b>${esc(cap(fmt.format(new Date(e.start))))}${e.doors?' · portes '+esc(e.doors):''}</b><br>${esc(e.place)}</p>
-      ${e.line?`<p class="extra">${esc(e.line)}</p>`:''}
-      ${e.extra?`<p class="note">${esc(e.extra)}</p>`:''}
-      <a class="btn${i===0?' pulse':''}" href="${esc(e.link)}" rel="noopener">Réserver ma place →</a>
-    </div></article>`).join('');
-  box.querySelectorAll('.ph img').forEach(im => im.addEventListener('error', () => im.remove()));
-  const bar = $("bar"), barA = $("bar-a"), barN = $("bar-n");
-  const setBar = e => { barA.href = e.link; barN.textContent = e.name + " · " + cap(fmtD.format(new Date(e.start))); };
-  if(evs.length){
-    setBar(evs[0]);
-    const cards = [...box.querySelectorAll('.tk')];
-    const btnSeen = new Set();
-    const io = new IntersectionObserver(es => { es.forEach(x => {
-      if(x.target.classList.contains('btn')){ x.isIntersecting ? btnSeen.add(x.target) : btnSeen.delete(x.target); }
-      else if(x.isIntersecting) setBar(evs[+x.target.dataset.i]);
-    });
-      const on = !btnSeen.size;
-      bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); barA.tabIndex = on ? 0 : -1;
-    }, {rootMargin:"-45% 0px -45% 0px"});
-    cards.forEach(c => io.observe(c));
-    const io2 = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? btnSeen.add(x.target) : btnSeen.delete(x.target));
-      const on = !btnSeen.size; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); barA.tabIndex = on ? 0 : -1; });
-    box.querySelectorAll('.btn').forEach(b => io2.observe(b));
-    addEventListener('scroll', () => { const on = !btnSeen.size; bar.classList.toggle('on', on); }, {passive:true});
-  }
-
   let c = '';
   if(site.instagram){ const h = String(site.instagram).replace(/^@/,''); c += `<a class="alt" href="https://instagram.com/${encodeURIComponent(h)}" rel="noopener">${IG} Écris-moi sur Instagram <em>@${esc(h)}</em></a>`; }
   if(site.tiktok){ const h = String(site.tiktok).replace(/^@/,''); c += `<a class="alt" href="https://www.tiktok.com/@${encodeURIComponent(h)}" rel="noopener">${TT} Mes vidéos sur TikTok <em>@${esc(h)}</em></a>`; }
   if(c) $("contact").innerHTML = '<h2 class="sec">Suis-moi</h2>'+c;
   if(site.updated) $("upd").textContent = "Mis à jour le " + new Date(site.updated).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
-
-  const next = evs.find(e => new Date(e.start).getTime() > now);
-  if(next){
-    const T = new Date(next.start).getTime();
-    $("cd").hidden = false; $("cd-t").textContent = next.name + ", plus que";
-    const pad = n => String(n).padStart(2,"0");
-    const tick = () => { let s = Math.max(0, Math.floor((T - Date.now())/1000));
-      const d=Math.floor(s/86400); s%=86400; const h=Math.floor(s/3600); s%=3600; const m=Math.floor(s/60); s%=60;
-      $("cd-d").textContent=pad(d); $("cd-h").textContent=pad(h); $("cd-m").textContent=pad(m); $("cd-s").textContent=pad(s); };
-    tick(); setInterval(tick,1000);
-  }
+  render();
+  setInterval(() => {
+    const list = nights();
+    if((list[0] ? list[0].key : null) !== shownKey) render();   /* à 4h on passe à la nuit suivante */
+    else if($("st") && list[0]) $("st").textContent = status(list[0]);
+  }, 30000);
 }
-if(window.SITE) render(window.SITE);
-else fetch("data/site.json",{cache:"no-store"}).then(r=>r.json()).then(render)
-  .catch(() => { $("events").innerHTML = '<p class="meta">Impossible de charger les soirées, réessaie dans un instant.</p>'; });
+if(window.SITE) start(window.SITE);
+else fetch("data/site.json",{cache:"no-store"}).then(r=>r.json()).then(start)
+  .catch(() => { $("tonight").innerHTML = '<p class="meta">Impossible de charger les soirées, réessaie dans un instant.</p>'; });
 }
 </script>
 </body>
