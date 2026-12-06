@@ -31,19 +31,6 @@
       "tag": "Golden Ticket"
     },
     {
-      "slug": "new-year-at-infinity-by-hugo-s",
-      "name": "New Year at Infinity by Hugo's",
-      "start": "2026-12-31T21:00:00+01:00",
-      "doors": "20:00",
-      "place": "Infinity by Hugo’s",
-      "img": "img/new-year-at-infinity-by-hugo-s.jpg",
-      "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-infinity-by-hugo-s/RLAAEAI2",
-      "line": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
-      "from": 60,
-      "extra": "Buffet + soirée : 150 €",
-      "tag": "Nouvel An"
-    },
-    {
       "slug": "toy-room-nye-2027-the-midnight-show",
       "name": "Toy Room NYE · The Midnight Show",
       "start": "2026-12-31T21:00:00+01:00",
@@ -54,6 +41,19 @@
       "line": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
       "from": 35,
       "extra": "VIP 100 € avec finger food de 21:30 à 23:30",
+      "tag": "Nouvel An"
+    },
+    {
+      "slug": "new-year-at-infinity-by-hugo-s",
+      "name": "New Year at Infinity by Hugo's",
+      "start": "2026-12-31T21:00:00+01:00",
+      "doors": "20:00",
+      "place": "Infinity by Hugo’s",
+      "img": "img/new-year-at-infinity-by-hugo-s.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-infinity-by-hugo-s/RLAAEAI2",
+      "line": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
+      "from": 60,
+      "extra": "Buffet + soirée : 150 €",
       "tag": "Nouvel An"
     },
     {
@@ -70,5 +70,5 @@
       "tag": "Nouvel An"
     }
   ],
-  "updated": "2026-12-06T17:52+01:00"
+  "updated": "2026-12-06T17:59+01:00"
 }
