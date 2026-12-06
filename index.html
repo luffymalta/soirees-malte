@@ -119,11 +119,15 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 @media(prefers-reduced-motion:reduce){.st::before{animation:none}}
 .live{margin:0 0 8px;font-size:13px;font-weight:700;color:#7dff9a}
 .dates input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0 4px}
-.dates label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute);min-width:0}
-.dates input{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:50px;margin:0;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#1d0f11;color:#fff;font:600 16px Inter,sans-serif;color-scheme:dark;text-align:left}
-.dates input::-webkit-date-and-time-value{text-align:left;margin:0}
-.dates input::-webkit-calendar-picker-indicator{margin-left:auto;padding:0;filter:invert(1);opacity:.7}
+.dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0 0}
+.dates label{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:13px;font-weight:700;color:var(--mute);min-width:0;text-align:center}
+.dates input{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:50px;margin:0;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#1d0f11;color:#fff;font:600 16px Inter,sans-serif;color-scheme:dark;text-align:center;text-align-last:center;position:relative}
+.dates input::-webkit-date-and-time-value{text-align:center;margin:0}
+.dates input::-webkit-calendar-picker-indicator{position:absolute;right:10px;padding:0;margin:0;filter:invert(1);opacity:.6}
+.dates input::-webkit-datetime-edit{display:inline-block;padding:0}
+hr.thin{border:0;border-top:1px solid rgba(255,255,255,.1);margin:20px 0 4px}
+#cal .night{margin-top:18px}
+#cal .night .nh h2{font-size:24px}
 @media(max-width:340px){.dates{grid-template-columns:minmax(0,1fr)}}
 .cday{margin:16px 0 0}
 .cday h3{font:400 20px/1.1 Anton,sans-serif;margin:0 0 8px}
@@ -189,10 +193,9 @@ html{scroll-padding-top:12px}
       <label><span data-t="arrival">Arrivée</span><input type="date" id="d1"></label>
       <label><span data-t="departure">Départ</span><input type="date" id="d2"></label>
     </div>
+    <hr class="thin">
     <div id="cal" aria-live="polite"></div>
   </section>
-
-  <div class="blk" id="later"></div>
 
   <div class="blk" id="contact"></div>
 </main>
@@ -304,11 +307,11 @@ function status(n){
   return t(d > 1 ? "inDs" : "inD", {d});
 }
 const hours = e => `${fTime.format(new Date(e.t))} – ${fTime.format(new Date(e.te))}`;
-const slide = (e, big, i) => `<article class="sl">
+const slide = (e, big, i, withDate) => `<article class="sl">
     <div class="ph"><img src="${esc(e.img)}" alt="${esc(e.name)}" decoding="async" ${big && i===0 ? 'fetchpriority="high"' : 'loading="lazy"'}><span class="ph-t">${esc(e.name)}</span>${tr(e.tag)?`<span class="hot">${esc(tr(e.tag))}</span>`:''}</div>
     <div class="body">
       <h3>${esc(e.name)}</h3>
-      <p class="meta"><b>${esc(hours(e))}</b>${e.doors?' · '+t("doors")+' '+esc(e.doors):''}<br>${esc(e.place)}</p>
+      <p class="meta"><b>${withDate ? esc(cap(fShort.format(new Date(e.t)))) + " · " : ""}${esc(hours(e))}</b>${e.doors?' · '+t("doors")+' '+esc(e.doors):''}<br>${esc(e.place)}</p>
       ${Date.now() >= e.t ? `<p class="live">${esc(t("openNow",{t:fTime.format(new Date(e.te))}))}</p>` : ''}
       ${tr(e.line)?`<p class="line">${esc(tr(e.line))}</p>`:''}
       <a class="btn${big && i===0 ? ' pulse' : ''}" href="${esc(e.link)}" rel="noopener">${esc(t("book"))}</a>
@@ -325,24 +328,26 @@ const row = (n, big) => {
 function render(){
   const list = nights();
   shownKey = sig(list);
-  const top = $("tonight"), later = $("later");
+  const top = $("tonight");
   renderTop();
-  if(!list.length){ top.innerHTML = `<p class="meta">${esc(t("none"))}</p>`; later.innerHTML = ''; return; }
+  if(!list.length){ top.innerHTML = `<p class="meta">${esc(t("none"))}</p>`; return; }
   top.innerHTML = row(list[0], true);
-  later.innerHTML = list.length > 1 ? `<h2 class="sec">${esc(t("all"))}</h2>` + list.slice(1).map(n => `<section class="night">${row(n,false)}</section>`).join('') : '';
-  document.querySelectorAll('#tonight img,#later img').forEach(im => im.addEventListener('error', () => im.remove()));
-  document.querySelectorAll('.rail-w').forEach(w => {
+  bindRails(top);
+  const r = top.querySelector('.rail'), dots = top.querySelectorAll('.dots i');
+  if(r && dots.length) r.addEventListener('scroll', () => {
+    const s = r.querySelector('.sl'), i = Math.round(r.scrollLeft / (s.offsetWidth + 12));
+    dots.forEach((d,j) => d.classList.toggle('on', j === i));
+  }, {passive:true});
+}
+function bindRails(root){
+  root.querySelectorAll('img').forEach(im => im.addEventListener('error', () => im.remove()));
+  root.querySelectorAll('.rail-w').forEach(w => {
     const r = w.querySelector('.rail');
     const step = d => { const s = r.querySelector('.sl'); r.scrollBy({left: d*(s.offsetWidth+12), behavior:"smooth"}); };
     w.querySelector('.prev')?.addEventListener('click', () => step(-1));
     w.querySelector('.next')?.addEventListener('click', () => step(1));
     r.addEventListener('keydown', ev => { if(ev.key==="ArrowRight"){step(1);ev.preventDefault()} if(ev.key==="ArrowLeft"){step(-1);ev.preventDefault()} });
   });
-  const r = top.querySelector('.rail'), dots = top.querySelectorAll('.dots i');
-  if(r && dots.length) r.addEventListener('scroll', () => {
-    const s = r.querySelector('.sl'), i = Math.round(r.scrollLeft / (s.offsetWidth + 12));
-    dots.forEach((d,j) => d.classList.toggle('on', j === i));
-  }, {passive:true});
 }
 
 /* ---------- Top 10 : ta liste dans config.json, sinon les prochains événements ---------- */
@@ -380,16 +385,16 @@ function renderCal(){
     box.innerHTML = `<div class="empty">${esc(t("empty"))}${ig ? t("emptyDm",{u:"https://ig.me/m/"+encodeURIComponent(ig)}) : ''}.</div>`;
     return;
   }
-  const days = [];
-  evs.forEach(e => { let d = days.find(x => x.key === e.key); if(!d) days.push(d = {key:e.key, t:e.t, evs:[]}); d.evs.push(e); });
-  box.innerHTML = days.map(d => `<section class="cday"><h3>${esc(cap(fDay.format(new Date(d.t))))}</h3>
-    ${d.evs.map(e => `<article class="ce">
-      <div class="th"><img src="${esc(e.img)}" alt="" loading="lazy" decoding="async"></div>
-      <div><h4>${esc(e.name)}</h4>
-        <p class="meta"><b>${esc(hours(e))}</b><br>${esc(e.place)}</p>
-        <a class="btn" href="${esc(e.link)}" rel="noopener">${esc(t("bookShort"))}</a></div>
-    </article>`).join('')}</section>`).join('');
-  box.querySelectorAll('img').forEach(im => im.addEventListener('error', () => im.remove()));
+  const fWd = new Intl.DateTimeFormat(I18N[LANG].loc, {weekday:"long", timeZone:"UTC"});
+  box.innerHTML = [1,2,3,4,5,6,0].map(wd => {
+    const list = evs.filter(e => new Date(e.key + "T12:00:00Z").getUTCDay() === wd);
+    if(!list.length) return '';
+    const name = cap(fWd.format(new Date(Date.UTC(2024, 0, wd === 0 ? 7 : wd))));   /* 1er janvier 2024 = lundi */
+    return `<section class="night"><div class="nh"><h2>${esc(name)}</h2></div>
+      <div class="rail-w"><div class="rail" tabindex="0" aria-label="${esc(name)}">${list.map((e,i) => slide(e, false, i, true)).join('')}</div>
+      ${list.length>1?`<button class="nav prev" type="button" aria-label="${esc(t("prev"))}">‹</button><button class="nav next" type="button" aria-label="${esc(t("next"))}">›</button>`:''}</div></section>`;
+  }).join('');
+  bindRails(box);
 }
 
 /* ---------- textes fixes, réseaux, langue ---------- */
