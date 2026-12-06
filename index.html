@@ -34,7 +34,7 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .av span{width:100%;height:100%;border-radius:50%;background:#140708;display:grid;place-items:center;font:400 40px Anton,sans-serif}
 .head h1{font-size:clamp(24px,7.4vw,32px);white-space:nowrap}
 .head p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.trust{display:flex;justify-content:center;gap:6px;margin:12px -14px 0;padding:0 14px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.trust{display:flex;justify-content:safe center;gap:6px;margin:12px -14px 0;padding:0 14px;list-style:none;overflow-x:auto;scrollbar-width:none}
 .trust::-webkit-scrollbar{display:none}
 .trust li{flex:none;white-space:nowrap;font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04)}
 .cd{margin:16px 0 4px;padding:12px;border-radius:18px;background:linear-gradient(135deg,var(--red),var(--red2));text-align:center;box-shadow:0 12px 40px rgba(225,6,0,.3)}
@@ -92,7 +92,7 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
     <div class="av"><img src="avatar.jpg" alt="Luffy" width="90" height="90"></div>
     <h1 id="nm">Luffy · Life Events Malta</h1>
     <p id="tg">Les meilleures soirées de Malte. Tu réserves ici, je m'occupe du reste.</p>
-    <ul class="trust"><li>Billets officiels Life Events</li><li>Paiement sécurisé GetYourTickets</li><li>Billet direct par email</li></ul>
+    <ul class="trust"><li>Billets officiels</li><li>Paiement sécurisé</li><li>Billet par email</li></ul>
   </header>
 
   <section class="cd" id="cd" aria-label="Compte à rebours" hidden>
@@ -146,14 +146,14 @@ function render(site){
       if(x.target.classList.contains('btn')){ x.isIntersecting ? btnSeen.add(x.target) : btnSeen.delete(x.target); }
       else if(x.isIntersecting) setBar(evs[+x.target.dataset.i]);
     });
-      const on = window.scrollY > 260 && !btnSeen.size;
+      const on = !btnSeen.size;
       bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); barA.tabIndex = on ? 0 : -1;
     }, {rootMargin:"-45% 0px -45% 0px"});
     cards.forEach(c => io.observe(c));
     const io2 = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? btnSeen.add(x.target) : btnSeen.delete(x.target));
-      const on = window.scrollY > 260 && !btnSeen.size; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); barA.tabIndex = on ? 0 : -1; });
+      const on = !btnSeen.size; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); barA.tabIndex = on ? 0 : -1; });
     box.querySelectorAll('.btn').forEach(b => io2.observe(b));
-    addEventListener('scroll', () => { const on = window.scrollY > 260 && !btnSeen.size; bar.classList.toggle('on', on); }, {passive:true});
+    addEventListener('scroll', () => { const on = !btnSeen.size; bar.classList.toggle('on', on); }, {passive:true});
   }
 
   let c = '';
