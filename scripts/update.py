@@ -117,6 +117,7 @@ def main():
 
     events.sort(key=lambda e: e["start"])
     site = {k: cfg.get(k, "") for k in ("name", "tagline", "instagram", "tiktok")}
+    site["top10"] = cfg.get("top10", [])
     site["events"] = events
     site["updated"] = now.isoformat(timespec="minutes")
     out = ROOT / "data" / "site.json"

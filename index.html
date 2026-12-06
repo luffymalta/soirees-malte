@@ -118,6 +118,39 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .dots i.on{background:#fff;width:18px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){.st::before{animation:none}}
 .live{margin:0 0 8px;font-size:13px;font-weight:700;color:#7dff9a}
+.tabs{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:16px -14px 0;padding:8px 14px;background:rgba(11,6,7,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tabs button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mute);font:700 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:#000;border-color:#fff}
+.tabs button:focus-visible,.quick button:focus-visible,.dates input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
+.dates label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.dates input{min-height:48px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:#1d0f11;color:#fff;font:500 16px Inter,sans-serif;color-scheme:dark;width:100%}
+.quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+.quick::-webkit-scrollbar{display:none}
+.quick button{flex:none;min-height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.count{font-size:14px;color:var(--mute);margin:14px 0 4px}
+.cday{margin:16px 0 0}
+.cday h3{font:400 20px/1.1 Anton,sans-serif;margin:0 0 8px}
+.ce{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin:0 0 10px}
+.ce .th{width:84px;height:105px;border-radius:10px;overflow:hidden;background:radial-gradient(80% 60% at 50% 30%,#b3080a,#3a0506)}
+.ce .th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ce h4{margin:0;font:400 18px/1.1 Anton,sans-serif}
+.ce .meta{margin:3px 0 8px;font-size:13px}
+.ce .btn{min-height:42px;font-size:15px;border-radius:11px}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:16px;color:var(--mute);font-size:15px;margin-top:12px}
+.empty a{color:#fff;font-weight:700}
+#top10{margin:22px 0 0}
+.t10{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -14px 0;padding:4px 14px 10px;scrollbar-width:none}
+.t10::-webkit-scrollbar{display:none}
+.t10 a{flex:none;display:flex;align-items:flex-end;scroll-snap-align:start;text-decoration:none;color:#fff}
+.t10 .n{font:400 120px/0.8 Anton,sans-serif;color:var(--bg);-webkit-text-stroke:3px rgba(255,255,255,.85);margin-right:-18px;position:relative;z-index:1;letter-spacing:-.04em}
+.t10 .pc{width:118px}
+.t10 .pc .im{width:118px;height:168px;border-radius:10px;overflow:hidden;background:radial-gradient(80% 60% at 50% 30%,#b3080a,#3a0506);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.t10 .pc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.t10 .pc b{display:block;font-size:13px;line-height:1.25;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t10 .pc small{display:block;font-size:12.5px;color:var(--mute)}
+.dm{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:#fff;color:#000;text-decoration:none;font-weight:700;font-size:16px;margin:0 0 10px}
+.dmq{margin:0 0 10px;color:var(--mute);font-size:15px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -131,11 +164,34 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
     <ul class="trust"><li>Billetterie officielle</li></ul>
   </header>
 
-  <section class="night" id="tonight" aria-live="polite"></section>
-  <div id="later"></div>
+  <nav class="tabs" role="tablist" aria-label="Affichage">
+    <button type="button" role="tab" id="tab-soirees" aria-controls="v-soirees" aria-selected="true">Soirées</button>
+    <button type="button" role="tab" id="tab-calendrier" aria-controls="v-calendrier" aria-selected="false">Calendrier</button>
+  </nav>
+
+  <div id="v-soirees" role="tabpanel" aria-labelledby="tab-soirees">
+    <section class="night" id="tonight" aria-live="polite"></section>
+    <section id="top10" hidden></section>
+    <div id="later"></div>
+  </div>
+
+  <div id="v-calendrier" role="tabpanel" aria-labelledby="tab-calendrier" hidden>
+    <h2 class="sec">Tu viens quand ?</h2>
+    <p class="meta">Choisis tes dates, je te montre tout ce qui se passe pendant ton séjour.</p>
+    <div class="dates">
+      <label>Arrivée<input type="date" id="d1"></label>
+      <label>Départ<input type="date" id="d2"></label>
+    </div>
+    <div class="quick" id="quick">
+      <button type="button" data-q="7">7 prochains jours</button>
+      <button type="button" data-q="we">Ce week-end</button>
+      <button type="button" data-q="all">Tout</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="cal"></div>
+  </div>
 
   <div id="contact"></div>
-  <p class="foot">En partenariat avec Life Events Malta · Paceville, St Julian's<br><span id="upd"></span></p>
 </main>
 
 <script>
@@ -174,13 +230,13 @@ function nights(){
   list.forEach(n => n.evs.sort((a,b) => a.t - b.t));
   return list;
 }
-function label(n){
+function label(n, big){
   const now = Date.now();
   const day = cap(fDay.format(new Date(n.first)));
   const dayTime = +fHM.format(new Date(n.first)).slice(0,2) < 17;   /* beach club, après-midi... */
   if(n.key === nightKey(now)) return [dayTime ? "Aujourd'hui" : "Ce soir", day];
   if(n.key === nightKey(now + 864e5)) return [dayTime ? "Demain" : "Demain soir", day];
-  return [day, ""];
+  return big ? ["À venir", day] : [day, ""];
 }
 function status(n){
   const now = Date.now();
@@ -201,7 +257,7 @@ const slide = (e, big, i) => `<article class="sl">
       <a class="btn${big && i===0 ? ' pulse' : ''}" href="${esc(e.link)}" rel="noopener">Réserver ma place →</a>
     </div></article>`;
 const row = (n, big) => {
-  const [t, sub] = label(n);
+  const [t, sub] = label(n, big);
   return `<div class="nh"><h2>${esc(t)}</h2>${sub?`<span>${esc(sub)}</span>`:''}</div>
   ${big?`<p class="st" id="st">${esc(status(n))}</p>`:''}
   <div class="rail-w"><div class="rail${big?' big':''}" tabindex="0" aria-label="Soirées : ${esc(t)}">${n.evs.map((e,i)=>slide(e,big,i)).join('')}</div>
@@ -218,6 +274,7 @@ function render(){
     later.innerHTML = ''; return;
   }
   top.innerHTML = row(list[0], true);
+  renderTop(list);
   later.innerHTML = list.length > 1 ? '<h2 class="sec">Les soirées suivantes</h2>' + list.slice(1).map(n => `<section class="night">${row(n,false)}</section>`).join('') : '';
   document.querySelectorAll('.ph img').forEach(im => im.addEventListener('error', () => im.remove()));
   document.querySelectorAll('.rail-w').forEach(w => {
@@ -234,6 +291,98 @@ function render(){
   }, {passive:true});
 }
 
+/* ---------- événements à venir (à plat) ---------- */
+function upcoming(){
+  const now = Date.now();
+  return (SITE.events || []).map(e => {
+    const t = new Date(e.start).getTime(), te = e.end ? new Date(e.end).getTime() : endOf(t);
+    return {...e, t, te, key: nightKey(t)};
+  }).filter(e => e.te > now).sort((a,b) => a.t - b.t);
+}
+const fShort = new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short",timeZone:TZ});
+
+/* ---------- Top 10 ---------- */
+function renderTop(){
+  const box = $("top10"), evs = upcoming();
+  const preview = /apercu-top10/.test(location.search);
+  const slugs = preview ? evs.map(e => e.slug) : (SITE.top10 || []);
+  const items = slugs.map(s => evs.find(e => e.slug === s)).filter(Boolean).slice(0, 10);
+  if(!items.length){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = `<div class="nh"><h2>Mon top 10</h2><span>Mes recommandations</span></div>
+    <div class="t10">${items.map((e,i) => `<a href="${esc(e.link)}" rel="noopener" aria-label="Numéro ${i+1} : ${esc(e.name)}, réserver">
+      <span class="n" aria-hidden="true">${i+1}</span>
+      <div class="pc"><div class="im"><img src="${esc(e.img)}" alt="" loading="lazy" decoding="async"></div>
+      <b>${esc(e.name)}</b><small>${esc(cap(fShort.format(new Date(e.t))))}</small></div></a>`).join('')}</div>`;
+  box.querySelectorAll('img').forEach(im => im.addEventListener('error', () => im.remove()));
+}
+
+/* ---------- Onglets ---------- */
+function initTabs(){
+  const tabs = [$("tab-soirees"), $("tab-calendrier")];
+  const show = (id, push) => {
+    tabs.forEach(b => {
+      const on = b.id === "tab-" + id;
+      b.setAttribute("aria-selected", on);
+      $(b.getAttribute("aria-controls")).hidden = !on;
+    });
+    if(push) history.replaceState(null, "", id === "calendrier" ? "#calendrier" : location.pathname + location.search);
+  };
+  tabs.forEach(b => b.addEventListener("click", () => {
+    show(b.id.slice(4), true);
+    const nav = document.querySelector(".tabs");
+    if(nav.getBoundingClientRect().top < 0) nav.scrollIntoView();
+  }));
+  if(location.hash === "#calendrier") show("calendrier", false);
+}
+
+/* ---------- Calendrier de séjour ---------- */
+const addDays = (key, n) => { const d = new Date(key + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+function initCal(){
+  const d1 = $("d1"), d2 = $("d2"), today = fKey.format(new Date());
+  d1.min = d2.min = today;
+  d1.value = today; d2.value = addDays(today, 6);
+  const evs = upcoming();
+  if(evs.length) d1.max = d2.max = evs[evs.length-1].key > d2.value ? evs[evs.length-1].key : d2.value;
+  d1.addEventListener("change", () => { if(d2.value < d1.value) d2.value = d1.value; renderCal(); });
+  d2.addEventListener("change", () => { if(d2.value < d1.value) d1.value = d2.value; renderCal(); });
+  $("quick").addEventListener("click", ev => {
+    const q = ev.target.closest("button")?.dataset.q; if(!q) return;
+    const t = fKey.format(new Date());
+    if(q === "7"){ d1.value = t; d2.value = addDays(t, 6); }
+    if(q === "we"){
+      const wd = new Date(t + "T12:00:00Z").getUTCDay();          /* 0 = dimanche */
+      d1.value = wd === 0 || wd >= 5 ? t : addDays(t, 5 - wd);
+      d2.value = addDays(t, (7 - wd) % 7);
+    }
+    if(q === "all"){ const e = upcoming(); d1.value = t; d2.value = e.length ? e[e.length-1].key : addDays(t, 30); }
+    renderCal();
+  });
+  renderCal();
+}
+function renderCal(){
+  const d1 = $("d1").value, d2 = $("d2").value, box = $("cal");
+  if(!d1 || !d2) return;
+  const evs = upcoming().filter(e => e.key >= d1 && e.key <= d2);
+  const n = evs.length;
+  $("count").textContent = n ? `${n} événement${n>1?'s':''} pendant ton séjour` : '';
+  if(!n){
+    const ig = SITE.instagram ? String(SITE.instagram).replace(/^@/,'') : '';
+    box.innerHTML = `<div class="empty">Rien n'est encore publié sur ces dates. Les événements apparaissent ici dès qu'ils sont annoncés${ig?`, ou <a href="https://ig.me/m/${encodeURIComponent(ig)}" rel="noopener">envoie-moi un DM</a> pour savoir ce qui se prépare`:''}.</div>`;
+    return;
+  }
+  const days = [];
+  evs.forEach(e => { let d = days.find(x => x.key === e.key); if(!d) days.push(d = {key:e.key, t:e.t, evs:[]}); d.evs.push(e); });
+  box.innerHTML = days.map(d => `<section class="cday"><h3>${esc(cap(fDay.format(new Date(d.t))))}</h3>
+    ${d.evs.map(e => `<article class="ce">
+      <div class="th"><img src="${esc(e.img)}" alt="" loading="lazy" decoding="async"></div>
+      <div><h4>${esc(e.name)}</h4>
+        <p class="meta"><b>${esc(fTime.format(new Date(e.t)))} – ${esc(fTime.format(new Date(e.te)))}</b><br>${esc(e.place)}</p>
+        <a class="btn" href="${esc(e.link)}" rel="noopener">Réserver →</a></div>
+    </article>`).join('')}</section>`).join('');
+  box.querySelectorAll('img').forEach(im => im.addEventListener('error', () => im.remove()));
+}
+
 function start(site){
   SITE = site;
   if(site.name) $("nm").textContent = site.name;
@@ -241,12 +390,15 @@ function start(site){
   let c = '';
   if(site.instagram){ const h = String(site.instagram).replace(/^@/,''); c += `<a class="alt" href="https://instagram.com/${encodeURIComponent(h)}" rel="noopener">${IG} Écris-moi sur Instagram <em>@${esc(h)}</em></a>`; }
   if(site.tiktok){ const h = String(site.tiktok).replace(/^@/,''); c += `<a class="alt" href="https://www.tiktok.com/@${encodeURIComponent(h)}" rel="noopener">${TT} Mes vidéos sur TikTok <em>@${esc(h)}</em></a>`; }
-  if(c) $("contact").innerHTML = '<h2 class="sec">Suis-moi</h2>'+c;
-  if(site.updated) $("upd").textContent = "Mis à jour le " + new Date(site.updated).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+  const ig = site.instagram ? String(site.instagram).replace(/^@/,'') : '';
+  const dm = ig ? `<p class="dmq">Des questions ? Envoie-moi un DM, je réponds vite.</p><a class="dm" href="https://ig.me/m/${encodeURIComponent(ig)}" rel="noopener">${IG.replace(/#fff/g,'#000')} Envoyer un DM</a>` : '';
+  if(c) $("contact").innerHTML = '<h2 class="sec">Mes réseaux</h2>' + dm + c;
   render();
+  initTabs();
+  initCal();
   setInterval(() => {
     const list = nights();
-    if(sig(list) !== shownKey) render();   /* fin d'un événement, ouverture, ou 4h : on met à jour */
+    if(sig(list) !== shownKey){ render(); renderCal(); }   /* fin d'un événement, ouverture, ou 4h : on met à jour */
     else if($("st") && list[0]) $("st").textContent = status(list[0]);
   }, 30000);
 }
