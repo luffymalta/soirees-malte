@@ -118,10 +118,7 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .dots i.on{background:#fff;width:18px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){.st::before{animation:none}}
 .live{margin:0 0 8px;font-size:13px;font-weight:700;color:#7dff9a}
-.tabs{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:16px -14px 0;padding:8px 14px;background:rgba(11,6,7,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.tabs button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mute);font:700 15px Inter,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:#fff;color:#000;border-color:#fff}
-.tabs button:focus-visible,.quick button:focus-visible,.dates input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.quick button:focus-visible,.dates input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
 .dates label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
 .dates input{min-height:48px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:#1d0f11;color:#fff;font:500 16px Inter,sans-serif;color-scheme:dark;width:100%}
@@ -151,6 +148,12 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .t10 .pc small{display:block;font-size:12.5px;color:var(--mute)}
 .dm{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:#fff;color:#000;text-decoration:none;font-weight:700;font-size:16px;margin:0 0 10px}
 .dmq{margin:0 0 10px;color:var(--mute);font-size:15px}
+.blk{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top:22px}
+.blk:empty,.blk[hidden]{display:none}
+#tonight.blk{border-top:0;margin-top:14px;padding-top:0}
+.blk>.sec:first-child,.blk>.night:first-child{margin-top:0}
+#later .night+.night{border-top:1px solid rgba(255,255,255,.06);padding-top:16px}
+html{scroll-padding-top:12px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -164,19 +167,11 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
     <ul class="trust"><li>Billetterie officielle</li></ul>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Affichage">
-    <button type="button" role="tab" id="tab-soirees" aria-controls="v-soirees" aria-selected="true">Soirées</button>
-    <button type="button" role="tab" id="tab-calendrier" aria-controls="v-calendrier" aria-selected="false">Calendrier</button>
-  </nav>
+  <section class="night blk" id="tonight" aria-live="polite"></section>
+  <section class="blk" id="top10" hidden></section>
 
-  <div id="v-soirees" role="tabpanel" aria-labelledby="tab-soirees">
-    <section class="night" id="tonight" aria-live="polite"></section>
-    <section id="top10" hidden></section>
-    <div id="later"></div>
-  </div>
-
-  <div id="v-calendrier" role="tabpanel" aria-labelledby="tab-calendrier" hidden>
-    <h2 class="sec">Tu viens quand ?</h2>
+  <section class="blk" id="calendrier" aria-labelledby="cal-t">
+    <h2 class="sec" id="cal-t">Tu viens quand ?</h2>
     <p class="meta">Choisis tes dates, je te montre tout ce qui se passe pendant ton séjour.</p>
     <div class="dates">
       <label>Arrivée<input type="date" id="d1"></label>
@@ -189,9 +184,11 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div id="cal"></div>
-  </div>
+  </section>
 
-  <div id="contact"></div>
+  <div class="blk" id="later"></div>
+
+  <div class="blk" id="contact"></div>
 </main>
 
 <script>
@@ -275,7 +272,7 @@ function render(){
   }
   top.innerHTML = row(list[0], true);
   renderTop(list);
-  later.innerHTML = list.length > 1 ? '<h2 class="sec">Les soirées suivantes</h2>' + list.slice(1).map(n => `<section class="night">${row(n,false)}</section>`).join('') : '';
+  later.innerHTML = list.length > 1 ? '<h2 class="sec">Toutes les prochaines soirées</h2>' + list.slice(1).map(n => `<section class="night">${row(n,false)}</section>`).join('') : '';
   document.querySelectorAll('.ph img').forEach(im => im.addEventListener('error', () => im.remove()));
   document.querySelectorAll('.rail-w').forEach(w => {
     const r = w.querySelector('.rail');
@@ -317,32 +314,13 @@ function renderTop(){
   box.querySelectorAll('img').forEach(im => im.addEventListener('error', () => im.remove()));
 }
 
-/* ---------- Onglets ---------- */
-function initTabs(){
-  const tabs = [$("tab-soirees"), $("tab-calendrier")];
-  const show = (id, push) => {
-    tabs.forEach(b => {
-      const on = b.id === "tab-" + id;
-      b.setAttribute("aria-selected", on);
-      $(b.getAttribute("aria-controls")).hidden = !on;
-    });
-    if(push) history.replaceState(null, "", id === "calendrier" ? "#calendrier" : location.pathname + location.search);
-  };
-  tabs.forEach(b => b.addEventListener("click", () => {
-    show(b.id.slice(4), true);
-    const nav = document.querySelector(".tabs");
-    if(nav.getBoundingClientRect().top < 0) nav.scrollIntoView();
-  }));
-  if(location.hash === "#calendrier") show("calendrier", false);
-}
-
 /* ---------- Calendrier de séjour ---------- */
 const addDays = (key, n) => { const d = new Date(key + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
 function initCal(){
   const d1 = $("d1"), d2 = $("d2"), today = fKey.format(new Date());
   d1.min = d2.min = today;
-  d1.value = today; d2.value = addDays(today, 6);
   const evs = upcoming();
+  d1.value = today; d2.value = evs.length && evs[evs.length-1].key > addDays(today, 6) ? evs[evs.length-1].key : addDays(today, 6);   /* par défaut : tout ce qui est publié */
   if(evs.length) d1.max = d2.max = evs[evs.length-1].key > d2.value ? evs[evs.length-1].key : d2.value;
   d1.addEventListener("change", () => { if(d2.value < d1.value) d2.value = d1.value; renderCal(); });
   d2.addEventListener("change", () => { if(d2.value < d1.value) d1.value = d2.value; renderCal(); });
@@ -394,7 +372,6 @@ function start(site){
   const dm = ig ? `<p class="dmq">Des questions ? Envoie-moi un DM.</p><a class="dm" href="https://ig.me/m/${encodeURIComponent(ig)}" rel="noopener">${IG.replace(/#fff/g,'#000')} Envoyer un DM</a>` : '';
   if(c) $("contact").innerHTML = '<h2 class="sec">Mes réseaux</h2>' + dm + c;
   render();
-  initTabs();
   initCal();
   setInterval(() => {
     const list = nights();
