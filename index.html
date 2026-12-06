@@ -118,14 +118,13 @@ h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .dots i.on{background:#fff;width:18px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){.st::before{animation:none}}
 .live{margin:0 0 8px;font-size:13px;font-weight:700;color:#7dff9a}
-.quick button:focus-visible,.dates input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
-.dates label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
-.dates input{min-height:48px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:#1d0f11;color:#fff;font:500 16px Inter,sans-serif;color-scheme:dark;width:100%}
-.quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
-.quick::-webkit-scrollbar{display:none}
-.quick button{flex:none;min-height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
-.count{font-size:14px;color:var(--mute);margin:14px 0 4px}
+.dates input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0 4px}
+.dates label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute);min-width:0}
+.dates input{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:50px;margin:0;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#1d0f11;color:#fff;font:600 16px Inter,sans-serif;color-scheme:dark;text-align:left}
+.dates input::-webkit-date-and-time-value{text-align:left;margin:0}
+.dates input::-webkit-calendar-picker-indicator{margin-left:auto;padding:0;filter:invert(1);opacity:.7}
+@media(max-width:340px){.dates{grid-template-columns:minmax(0,1fr)}}
 .cday{margin:16px 0 0}
 .cday h3{font:400 20px/1.1 Anton,sans-serif;margin:0 0 8px}
 .ce{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin:0 0 10px}
@@ -190,13 +189,7 @@ html{scroll-padding-top:12px}
       <label><span data-t="arrival">Arrivée</span><input type="date" id="d1"></label>
       <label><span data-t="departure">Départ</span><input type="date" id="d2"></label>
     </div>
-    <div class="quick" id="quick">
-      <button type="button" data-q="7" data-t="q7">7 prochains jours</button>
-      <button type="button" data-q="we" data-t="qWe">Ce week-end</button>
-      <button type="button" data-q="all" data-t="qAll">Tout</button>
-    </div>
-    <p class="count" id="count" aria-live="polite"></p>
-    <div id="cal"></div>
+    <div id="cal" aria-live="polite"></div>
   </section>
 
   <div class="blk" id="later"></div>
@@ -376,22 +369,12 @@ function initCal(){
   d1.value = today; d2.value = last > addDays(today, 6) ? last : addDays(today, 6);   /* par défaut : tout ce qui est publié */
   d1.addEventListener("change", () => { if(d2.value < d1.value) d2.value = d1.value; renderCal(); });
   d2.addEventListener("change", () => { if(d2.value < d1.value) d1.value = d2.value; renderCal(); });
-  $("quick").addEventListener("click", ev => {
-    const q = ev.target.closest("button")?.dataset.q; if(!q) return;
-    const td = fKey.format(new Date());
-    if(q === "7"){ d1.value = td; d2.value = addDays(td, 6); }
-    if(q === "we"){ const wd = new Date(td + "T12:00:00Z").getUTCDay();          /* 0 = dimanche */
-      d1.value = wd === 0 || wd >= 5 ? td : addDays(td, 5 - wd); d2.value = addDays(td, (7 - wd) % 7); }
-    if(q === "all"){ const e = upcoming(); d1.value = td; d2.value = e.length ? e[e.length-1].key : addDays(td, 30); }
-    renderCal();
-  });
   renderCal();
 }
 function renderCal(){
   const d1 = $("d1").value, d2 = $("d2").value, box = $("cal");
   if(!d1 || !d2) return;
   const evs = upcoming().filter(e => e.key >= d1 && e.key <= d2), n = evs.length;
-  $("count").textContent = n ? t(n > 1 ? "countN" : "count1", {n}) : '';
   if(!n){
     const ig = igHandle();
     box.innerHTML = `<div class="empty">${esc(t("empty"))}${ig ? t("emptyDm",{u:"https://ig.me/m/"+encodeURIComponent(ig)}) : ''}.</div>`;
