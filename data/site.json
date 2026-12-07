@@ -59,30 +59,6 @@
       }
     },
     {
-      "slug": "toy-room-nye-2027-the-midnight-show",
-      "name": "Toy Room NYE · The Midnight Show",
-      "start": "2026-12-31T21:00:00+01:00",
-      "end": "2027-01-01T04:00:00+01:00",
-      "doors": null,
-      "place": "Toy Room Malta",
-      "img": "img/toy-room-nye-2027-the-midnight-show.jpg",
-      "link": "https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2",
-      "line": {
-        "fr": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
-        "en": "Grand theatrical show before midnight, confetti, performances all night",
-        "it": "Grande show teatrale prima di mezzanotte, coriandoli, performance tutta la notte",
-        "es": "Gran show teatral antes de medianoche, confeti, actuaciones toda la noche"
-      },
-      "from": null,
-      "extra": "",
-      "tag": {
-        "fr": "Nouvel An",
-        "en": "New Year's Eve",
-        "it": "Capodanno",
-        "es": "Nochevieja"
-      }
-    },
-    {
       "slug": "new-year-at-infinity-by-hugo-s",
       "name": "New Year at Infinity by Hugo's",
       "start": "2026-12-31T21:00:00+01:00",
@@ -96,6 +72,30 @@
         "en": "Rooftop with views of the St Julian's fireworks · elegant dress code",
         "it": "Rooftop con vista sui fuochi d'artificio di St Julian's · dress code elegante",
         "es": "Rooftop con vistas a los fuegos artificiales de St Julian's · dress code elegante"
+      },
+      "from": null,
+      "extra": "",
+      "tag": {
+        "fr": "Nouvel An",
+        "en": "New Year's Eve",
+        "it": "Capodanno",
+        "es": "Nochevieja"
+      }
+    },
+    {
+      "slug": "toy-room-nye-2027-the-midnight-show",
+      "name": "Toy Room NYE · The Midnight Show",
+      "start": "2026-12-31T21:00:00+01:00",
+      "end": "2027-01-01T04:00:00+01:00",
+      "doors": null,
+      "place": "Toy Room Malta",
+      "img": "img/toy-room-nye-2027-the-midnight-show.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2",
+      "line": {
+        "fr": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
+        "en": "Grand theatrical show before midnight, confetti, performances all night",
+        "it": "Grande show teatrale prima di mezzanotte, coriandoli, performance tutta la notte",
+        "es": "Gran show teatral antes de medianoche, confeti, actuaciones toda la noche"
       },
       "from": null,
       "extra": "",
@@ -131,5 +131,5 @@
       }
     }
   ],
-  "updated": "2026-12-07T01:12+01:00"
+  "updated": "2026-12-07T19:27+01:00"
 }
