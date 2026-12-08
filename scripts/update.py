@@ -30,6 +30,10 @@ def parse_date(txt, now):
     return d
 
 
+def norm(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
 def event_times(page, url):
     """Lit 'Door Opening', 'Start' et 'End' sur la page publique de la soirée."""
     try:
@@ -39,11 +43,13 @@ def event_times(page, url):
         print("horaires", url, e, file=sys.stderr)
         txt = ""
     txt = re.sub(r"\s+", " ", txt)
+    m = re.search(r"Organized by:\s*(.+?)\s+Location:", txt)
+    org = m.group(1).strip() if m else ""
     out = []
     for label in ("Start", "End", "Door Opening"):
         m = re.search(label + r":\s*\w+ (\d{1,2} \w+ \d{4}) / (\d{1,2}:\d{2})", txt)
         out.append(datetime.strptime(f"{m.group(1)} {m.group(2)}", "%d %B %Y %H:%M").replace(tzinfo=TZ) if m else None)
-    return out[0], out[1], out[2]
+    return out[0], out[1], out[2], org
 
 
 def main():
@@ -51,20 +57,27 @@ def main():
     code = cfg["affiliate_code"]
     overrides = cfg.get("events", {})
     now = datetime.now(TZ)
+    partners = {norm(x) for x in cfg.get("partners", [])}
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(locale="en-GB")
-        with page.expect_response(lambda r: "getEvSearch" in r.url, timeout=60000) as info:
-            page.goto(f"{BASE}/organized/{cfg['organizer']}", wait_until="domcontentloaded")
-        data = info.value.json()
-
         records, seen = [], set()
-        for cat in (data.get("records", {}).get("categorie") or {}).values():
-            for r in cat.get("records", []):
-                if r["urlEv"] not in seen:
-                    seen.add(r["urlEv"])
-                    records.append(r)
+        # 1) toutes les soirées publiées sur le site, 2) la page de Life Events en secours
+        pages = ["/events-period/all-events", f"/organized/{cfg['organizer']}"]
+        for path in pages:
+            try:
+                with page.expect_response(lambda r: "getEvSearch" in r.url, timeout=60000) as info:
+                    page.goto(f"{BASE}{path}", wait_until="domcontentloaded")
+                data = info.value.json()
+            except Exception as e:
+                print("liste", path, e, file=sys.stderr)
+                continue
+            for cat in (data.get("records", {}).get("categorie") or {}).values():
+                for r in cat.get("records", []):
+                    if r["urlEv"] not in seen:
+                        seen.add(r["urlEv"])
+                        records.append(r)
 
         events = []
         (ROOT / "img").mkdir(exist_ok=True)
@@ -73,7 +86,11 @@ def main():
             ov = overrides.get(slug, {})
             if ov.get("hide"):
                 continue
-            start, end, doors = event_times(page, r["urlEv"])
+            start, end, doors, org = event_times(page, r["urlEv"])
+            # seulement les organisateurs avec qui j'ai un compte affilié (config.json "partners")
+            if partners and norm(org) not in partners and f"/{cfg['organizer']}/" not in r["urlEv"]:
+                print("ignoré (pas partenaire)", org, r["urlEv"], file=sys.stderr)
+                continue
             if not start:
                 start = parse_date(r["dataEv"], now)
             if not end or end <= start:
@@ -102,6 +119,7 @@ def main():
                 "end": end.isoformat(),
                 "doors": ov.get("doors") or (doors.strftime("%H:%M") if doors and doors < start else None),
                 "place": r.get("luoEv", ""),
+                "dest": ov.get("dest") or r.get("nomeLoc") or "Malta",
                 "img": img_rel if img_path.exists() else r["tmbLoc"],
                 "link": f"{r['urlEv'].rstrip('/')}/{code}",
                 "line": ov.get("line", ""),

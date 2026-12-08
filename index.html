@@ -129,6 +129,15 @@ hr.thin{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .empty{padding:18px;border:1px dashed rgba(214,0,104,.35);border-radius:16px;color:var(--mute);font-size:15px;margin-top:14px;background:rgba(255,255,255,.5)}
 .empty a{color:var(--rose2);font-weight:700}
 
+/* Onglets Malte / Autres destinations */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:18px 0 0;padding:4px;border-radius:99px;background:#fff;box-shadow:0 4px 14px rgba(214,0,104,.1)}
+.tabs button{min-height:42px;border:0;border-radius:99px;background:transparent;color:var(--mute);font:700 14.5px Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.tabs button[aria-selected=true]{background:var(--rose);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--rose2);outline-offset:2px}
+[data-view][hidden]{display:none!important}
+#other .blk:first-child{border-top:0;margin-top:18px;padding-top:0}
+.dsub{color:var(--mute);font-size:14px;margin:2px 0 0}
+
 /* Réseaux */
 .dmq{margin:0 0 10px;color:var(--mute);font-size:15px}
 .dm{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px;margin:0 0 10px}
@@ -156,6 +165,12 @@ hr.thin{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
     <ul class="trust"><li data-t="official">BILLETTERIE OFFICIELLE</li></ul>
   </header>
 
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" id="tab-mt" aria-controls="malta" data-v="malta" data-t="tabMalta" aria-selected="true">Malte</button>
+    <button type="button" role="tab" id="tab-ot" aria-controls="other" data-v="other" data-t="tabOther" aria-selected="false">Autres destinations</button>
+  </div>
+
+  <div id="malta" data-view role="tabpanel" aria-labelledby="tab-mt">
   <section class="night blk" id="tonight" aria-live="polite"></section>
   <section class="blk" id="top10" hidden></section>
 
@@ -170,6 +185,9 @@ hr.thin{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
     <hr class="thin">
     <div id="cal"></div>
   </section>
+  </div>
+
+  <div id="other" data-view role="tabpanel" aria-labelledby="tab-ot" hidden></div>
 
   <div class="blk" id="contact"></div>
 </main>
@@ -178,7 +196,7 @@ hr.thin{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 {
 /* ====== Traductions ====== */
 const I18N = {
-  fr:{loc:"fr-FR", official:"BILLETTERIE OFFICIELLE", tonight:"Ce soir", today:"Aujourd'hui", tomorrowNight:"Demain soir", tomorrow:"Demain", soon:"À venir",
+  fr:{tabMalta:"Malte", tabOther:"Autres destinations", otherNone:"Les soirées hors de Malte arrivent bientôt. Envoie-moi un DM si tu pars ailleurs.", otherN:"{n} soirées à venir", other1:"1 soirée à venir", loc:"fr-FR", official:"BILLETTERIE OFFICIELLE", tonight:"Ce soir", today:"Aujourd'hui", tomorrowNight:"Demain soir", tomorrow:"Demain", soon:"À venir",
       live:"En ce moment · réserve avant la fermeture", inMin:"Ça commence dans {m} min", inH:"Ça commence dans {h} h {mm}", inD:"Dans {d} jour", inDs:"Dans {d} jours",
       book:"Réserver ma place →", bookShort:"Réserver →", doors:"portes", openNow:"Ouvert maintenant · jusqu'à {t}",
       top:"Top 10", topSub:"Les incontournables de Malte", calTitle:"Tu viens quand ?", calSub:"Choisis tes dates, je te montre tout ce qui se passe pendant ton séjour.",
@@ -186,7 +204,7 @@ const I18N = {
       empty:"Rien n'est encore publié sur ces dates. Les événements apparaissent ici dès qu'ils sont annoncés", emptyDm:", ou <a href=\"{u}\" rel=\"noopener\">envoie-moi un DM</a> pour savoir ce qui se prépare",
       all:"Toutes les prochaines soirées", socials:"Mes réseaux", ask:"Des questions ? Envoie-moi un DM.", dm:"Envoyer un DM", ig:"Écris-moi sur Instagram", tt:"Mes vidéos sur TikTok",
       none:"Les prochaines soirées arrivent très vite. Suis-moi pour ne rien rater.", err:"Impossible de charger les soirées, réessaie dans un instant.", prev:"Soirée précédente", next:"Soirée suivante", title:"Soirées Malte · Réserve ta place"},
-  en:{loc:"en-GB", official:"OFFICIAL TICKETING", tonight:"Tonight", today:"Today", tomorrowNight:"Tomorrow night", tomorrow:"Tomorrow", soon:"Coming up",
+  en:{tabMalta:"Malta", tabOther:"Other destinations", otherNone:"Parties outside Malta are coming soon. Send me a DM if you're heading somewhere else.", otherN:"{n} upcoming parties", other1:"1 upcoming party", loc:"en-GB", official:"OFFICIAL TICKETING", tonight:"Tonight", today:"Today", tomorrowNight:"Tomorrow night", tomorrow:"Tomorrow", soon:"Coming up",
       live:"Happening now · book before closing", inMin:"Starts in {m} min", inH:"Starts in {h} h {mm}", inD:"In {d} day", inDs:"In {d} days",
       book:"Book my spot →", bookShort:"Book →", doors:"doors", openNow:"Open now · until {t}",
       top:"Top 10", topSub:"Malta's must-dos", calTitle:"When are you coming?", calSub:"Pick your dates and I'll show you everything happening during your stay.",
@@ -194,7 +212,7 @@ const I18N = {
       empty:"Nothing is published for these dates yet. Events show up here as soon as they're announced", emptyDm:", or <a href=\"{u}\" rel=\"noopener\">send me a DM</a> to find out what's coming",
       all:"All upcoming parties", socials:"My socials", ask:"Questions? Send me a DM.", dm:"Send a DM", ig:"Message me on Instagram", tt:"My TikTok videos",
       none:"New parties are coming very soon. Follow me so you don't miss them.", err:"Couldn't load the parties, please try again in a moment.", prev:"Previous party", next:"Next party", title:"Malta parties · Book your spot"},
-  it:{loc:"it-IT", official:"BIGLIETTERIA UFFICIALE", tonight:"Stasera", today:"Oggi", tomorrowNight:"Domani sera", tomorrow:"Domani", soon:"In arrivo",
+  it:{tabMalta:"Malta", tabOther:"Altre destinazioni", otherNone:"Le serate fuori Malta arrivano presto. Mandami un DM se vai altrove.", otherN:"{n} serate in arrivo", other1:"1 serata in arrivo", loc:"it-IT", official:"BIGLIETTERIA UFFICIALE", tonight:"Stasera", today:"Oggi", tomorrowNight:"Domani sera", tomorrow:"Domani", soon:"In arrivo",
       live:"In corso · prenota prima della chiusura", inMin:"Inizia tra {m} min", inH:"Inizia tra {h} h {mm}", inD:"Tra {d} giorno", inDs:"Tra {d} giorni",
       book:"Prenota il mio posto →", bookShort:"Prenota →", doors:"apertura", openNow:"Aperto ora · fino alle {t}",
       top:"Top 10", topSub:"Da non perdere a Malta", calTitle:"Quando arrivi?", calSub:"Scegli le tue date e ti mostro tutto quello che succede durante il tuo soggiorno.",
@@ -202,7 +220,7 @@ const I18N = {
       empty:"Non c'è ancora niente di pubblicato per queste date. Gli eventi appaiono qui appena vengono annunciati", emptyDm:", oppure <a href=\"{u}\" rel=\"noopener\">mandami un DM</a> per sapere cosa si prepara",
       all:"Tutte le prossime serate", socials:"I miei social", ask:"Domande? Mandami un DM.", dm:"Manda un DM", ig:"Scrivimi su Instagram", tt:"I miei video su TikTok",
       none:"Le prossime serate arrivano prestissimo. Seguimi per non perderle.", err:"Impossibile caricare le serate, riprova tra un attimo.", prev:"Serata precedente", next:"Serata successiva", title:"Serate a Malta · Prenota il tuo posto"},
-  es:{loc:"es-ES", official:"ENTRADAS OFICIALES", tonight:"Esta noche", today:"Hoy", tomorrowNight:"Mañana por la noche", tomorrow:"Mañana", soon:"Próximamente",
+  es:{tabMalta:"Malta", tabOther:"Otros destinos", otherNone:"Las fiestas fuera de Malta llegan pronto. Mándame un DM si vas a otro sitio.", otherN:"{n} fiestas próximas", other1:"1 fiesta próxima", loc:"es-ES", official:"ENTRADAS OFICIALES", tonight:"Esta noche", today:"Hoy", tomorrowNight:"Mañana por la noche", tomorrow:"Mañana", soon:"Próximamente",
       live:"Ahora mismo · reserva antes del cierre", inMin:"Empieza en {m} min", inH:"Empieza en {h} h {mm}", inD:"En {d} día", inDs:"En {d} días",
       book:"Reservar mi plaza →", bookShort:"Reservar →", doors:"puertas", openNow:"Abierto ahora · hasta las {t}",
       top:"Top 10", topSub:"Imprescindibles de Malta", calTitle:"¿Cuándo vienes?", calSub:"Elige tus fechas y te enseño todo lo que pasa durante tu estancia.",
@@ -246,9 +264,10 @@ let SITE = null, shownKey = null;
 const igHandle = () => SITE && SITE.instagram ? String(SITE.instagram).replace(/^@/,'') : '';
 
 /* ---------- données ---------- */
-function upcoming(){
+const isMalta = e => !e.dest || /^malt/i.test(e.dest);
+function upcoming(all){
   const now = Date.now();
-  return (SITE.events || []).map(e => {
+  return (SITE.events || []).filter(e => all || isMalta(e)).map(e => {
     const ms = new Date(e.start).getTime(), te = e.end ? new Date(e.end).getTime() : endOf(ms);
     return {...e, t: ms, te, key: nightKey(ms)};
   }).filter(e => e.te > now).sort((a,b) => a.t - b.t);
@@ -386,6 +405,31 @@ function renderCal(){
   bindRails(box);
 }
 
+/* ---------- Autres destinations : un carrousel par destination ---------- */
+function renderOther(){
+  const box = $("other"), evs = upcoming(true).filter(e => !isMalta(e));
+  if(!evs.length){
+    const ig = igHandle();
+    box.innerHTML = `<div class="blk"><div class="empty">${esc(t("otherNone"))}</div></div>`;
+    return;
+  }
+  const dests = [];
+  evs.forEach(e => { let d = dests.find(x => x.name === e.dest); if(!d) dests.push(d = {name:e.dest, evs:[]}); d.evs.push(e); });
+  box.innerHTML = dests.map(d => `<section class="blk night"><div class="nh"><h2>${esc(d.name)}</h2><span>${esc(t(d.evs.length > 1 ? "otherN" : "other1", {n:d.evs.length}))}</span></div>
+    <div class="rail-w"><div class="rail" tabindex="0" aria-label="${esc(d.name)}">${d.evs.map((e,i) => slide(e, false, i, true)).join('')}</div>
+    ${d.evs.length>1?`<button class="nav prev" type="button" aria-label="${esc(t("prev"))}">‹</button><button class="nav next" type="button" aria-label="${esc(t("next"))}">›</button>`:''}</div></section>`).join('');
+  bindRails(box);
+}
+let VIEW = location.hash === "#ailleurs" ? "other" : "malta";
+function setView(v, push){
+  VIEW = v;
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.id !== v);
+  if(push) history.replaceState(null, "", v === "other" ? "#ailleurs" : location.pathname + location.search);
+}
+$("tabs").addEventListener("click", ev => { const v = ev.target.closest("button")?.dataset.v; if(v) setView(v, true); });
+setView(VIEW);
+
 /* ---------- textes fixes, réseaux, langue ---------- */
 function applyLang(){
   setFormats();
@@ -411,7 +455,7 @@ document.addEventListener("keydown", ev => { if(ev.key === "Escape"){ menu(false
 lm.addEventListener("click", ev => {
   const l = ev.target.closest("button")?.dataset.l; menu(false); if(!l || l === LANG) return;
   LANG = l; try { localStorage.setItem("lang", l); } catch(e) {}
-  applyLang(); if(SITE){ render(); renderCal(); }
+  applyLang(); if(SITE){ render(); renderCal(); renderOther(); }
 });
 applyLang();
 
@@ -421,9 +465,10 @@ function start(site){
   applyLang();
   render();
   initCal();
+  renderOther();
   setInterval(() => {
     const list = nights();
-    if(sig(list) !== shownKey){ render(); renderCal(); }   /* fin d'un événement, ouverture, ou 4h : on met à jour */
+    if(sig(list) !== shownKey){ render(); renderCal(); renderOther(); }   /* fin d'un événement, ouverture, ou 4h : on met à jour */
     else if($("st") && list[0]) $("st").textContent = status(list[0]);
   }, 30000);
 }
