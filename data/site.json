@@ -11,21 +11,6 @@
   "top10": [],
   "events": [
     {
-      "slug": "chicas-al-poder-tenerife",
-      "name": "Chicas al Poder",
-      "start": "2026-12-08T23:00:00+01:00",
-      "end": "2026-12-09T04:00:00+01:00",
-      "doors": null,
-      "place": "Mala Mía Club Tenerife",
-      "dest": "Tenerife",
-      "img": "img/chicas-al-poder-tenerife.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/chicas-al-poder-tenerife/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
       "slug": "move-on",
       "name": "Move On - Papagayo",
       "start": "2026-12-09T23:00:00+01:00",
@@ -176,6 +161,21 @@
       "tag": ""
     },
     {
+      "slug": "chicas-al-poder-tenerife",
+      "name": "Chicas al Poder",
+      "start": "2026-12-15T23:00:00+01:00",
+      "end": "2026-12-16T04:00:00+01:00",
+      "doors": null,
+      "place": "Mala Mía Club Tenerife",
+      "dest": "Tenerife",
+      "img": "img/chicas-al-poder-tenerife.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/chicas-al-poder-tenerife/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
+    },
+    {
       "slug": "naugty-xmas-toyroom",
       "name": "Naughty Xmas",
       "start": "2026-12-19T23:00:00+01:00",
@@ -301,5 +301,5 @@
       }
     }
   ],
-  "updated": "2026-12-09T00:32+01:00"
+  "updated": "2026-12-09T12:17+01:00"
 }
