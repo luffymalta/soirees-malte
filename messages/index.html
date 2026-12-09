@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Messages types · Luffy Malta</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E5202E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DM Luffy">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E5202E;--red2:#b5121d;--ink:#1a1a1a;--mute:#6b6b6b;--line:#ececec;--bg:#f5f5f5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+
+/* en-tête */
+.top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.top .ttl{flex:1;min-width:0}
+.top .small{font-size:11px;font-weight:700;letter-spacing:.14em;opacity:.85;text-transform:uppercase}
+.top h1{margin:0;font-size:26px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);flex:none}
+.ib svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{background:#fff}.ib.on svg{stroke:var(--red)}
+.ib[hidden]{display:none}
+
+main{padding:14px 14px calc(env(safe-area-inset-bottom) + 90px);max-width:640px;margin:0 auto}
+.search{position:relative;margin-bottom:16px}
+.search input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px 13px 42px;font-size:16px;outline:none}
+.search input:focus{border-color:var(--red)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2.4}
+.sec{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:18px 2px 10px}
+
+/* catégories */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:#fff;border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:112px;border:1.5px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.cat:active{border-color:var(--red)}
+.cat .emo{width:42px;height:42px;border-radius:12px;background:#fdeaec;display:grid;place-items:center;font-size:22px}
+.cat .nm{font-weight:800;font-size:15.5px;line-height:1.2}
+.cat .nb{font-size:12.5px;color:var(--mute);margin-top:auto}
+.cat.add{border:1.5px dashed #d9d9d9;background:transparent;box-shadow:none;align-items:center;justify-content:center;color:var(--red);font-weight:800}
+
+/* messages */
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card .t{font-weight:800;font-size:15.5px;flex:1;min-width:0}
+.card .from{font-size:11.5px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.badge{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--red);background:#fdeaec;border-radius:20px;padding:3px 8px;white-space:nowrap}
+.tx{white-space:pre-wrap;word-break:break-word;font-size:14.5px;color:#333;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.tx.open{display:block}
+.more{font-size:13px;font-weight:700;color:var(--mute);margin-top:4px}
+mark{background:#fdeaec;color:var(--red);font-weight:700;border-radius:4px;padding:0 2px}
+.row{display:flex;gap:8px;margin-top:12px}
+.copy{flex:1;background:var(--red);color:#fff;font-weight:800;border-radius:14px;padding:13px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s}
+.copy svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.copy.done{background:var(--ink)}
+.edit{width:50px;border-radius:14px;background:#f1f1f1;display:grid;place-items:center}
+.edit svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:block;width:100%;border-radius:14px;padding:13px;font-weight:800;text-align:center;background:#fff;border:1.5px dashed #d9d9d9;color:var(--red)}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.status{text-align:center;font-size:12px;color:#9a9a9a;margin-top:24px}
+
+/* feuille du bas */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.veil.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:22px 22px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom) + 18px);max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .25s ease;max-width:640px;margin:0 auto}
+.sheet.show{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:#ddd;margin:0 auto 12px}
+.sheet h2{font-size:24px;margin:0 0 14px}
+.sheet label{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:12px 0 6px}
+.sheet input,.sheet textarea,.sheet select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff;outline:none}
+.sheet input:focus,.sheet textarea:focus,.sheet select:focus{border-color:var(--red)}
+.sheet textarea{min-height:210px;resize:vertical;line-height:1.45}
+.hint{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts button{flex:1 1 auto;border-radius:12px;padding:12px 14px;font-weight:800;background:#f1f1f1}
+.acts .pri{background:var(--red);color:#fff;flex-basis:100%;padding:14px}
+.acts .danger{color:var(--red);background:#fdeaec}
+.acts .danger.arm{background:var(--red);color:#fff}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;font-weight:700}
+.opt:last-child{border:0}
+.opt .ic{width:36px;height:36px;border-radius:10px;background:#fdeaec;display:grid;place-items:center;font-size:18px;flex:none}
+.opt small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.steps{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.55}
+.steps li{margin-bottom:4px}
+.ok{color:#1a8a3a;font-weight:800}
+
+/* toast + bandeau */
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 110px);transform:translate(-50%,30px);background:var(--ink);color:#fff;font-weight:700;padding:12px 18px;border-radius:30px;z-index:60;opacity:0;transition:all .2s;pointer-events:none;max-width:90vw;text-align:center;font-size:14.5px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.install{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);background:#fff;border-radius:16px;padding:12px 40px 12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);z-index:30;font-size:14px;line-height:1.4;max-width:620px;margin:0 auto}
+.install b{color:var(--red)}
+.install .x{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#f1f1f1;font-weight:800}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="ib" id="back" hidden aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="ttl"><div class="small">Luffy · Malta</div><h1 class="anton" id="title">Messages types</h1></div>
+  <button class="ib" id="pen" hidden aria-label="Mode édition"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>
+  <button class="ib" id="gear" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+</header>
+<main id="app"></main>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const REPO = { owner: 'luffymalta', repo: 'soirees-malte', branch: 'main', path: 'messages/data.json' };
+const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/${REPO.path}`;
+const RAW = `https://raw.githubusercontent.com/${REPO.owner}/${REPO.repo}/${REPO.branch}/${REPO.path}`;
+const APP_URL = location.href.split('#')[0].replace(/index\.html$/, '');
+
+const $ = s => document.querySelector(s);
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+let data = ls.get('dm_data', null);
+let sha = ls.get('dm_sha', null);
+let lastSync = ls.get('dm_sync', 0);
+let token = ls.get('dm_token', '');
+let editMode = false;
+let query = '';
+let syncState = 'cache';
+
+/* ---------- utilitaires ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hl = s => esc(s).replace(/\[([^\]\n]{1,60})\]/g, '<mark>[$1]</mark>');
+const hasTodo = s => /\[[^\]\n]{1,60}\]/.test(s);
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const uid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const clone = o => JSON.parse(JSON.stringify(o));
+const b64dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+function b64enc(str) {
+  const bytes = new TextEncoder().encode(str); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function toast(msg, ms = 1800) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms);
+}
+function ago(ts) {
+  if (!ts) return '';
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return "à l'instant"; if (m < 60) return `il y a ${m} min`;
+  const h = Math.round(m / 60); if (h < 24) return `il y a ${h} h`;
+  return `il y a ${Math.round(h / 24)} j`;
+}
+const findCat = id => data.categories.find(c => c.id === id);
+function findMsg(id) {
+  for (const c of data.categories) { const m = c.messages.find(x => x.id === id); if (m) return { c, m }; }
+  return null;
+}
+
+/* ---------- données ---------- */
+async function fetchApi() {
+  const h = { Accept: 'application/vnd.github+json' };
+  if (token) h.Authorization = 'Bearer ' + token;
+  const r = await fetch(API + '?ref=' + REPO.branch + '&t=' + Date.now(), { headers: h, cache: 'no-store' });
+  if (!r.ok) throw new Error('api ' + r.status);
+  const j = await r.json();
+  return { data: JSON.parse(b64dec(j.content)), sha: j.sha };
+}
+function store(d, s) {
+  data = d; if (s) sha = s; lastSync = Date.now();
+  ls.set('dm_data', data); ls.set('dm_sha', sha); ls.set('dm_sync', lastSync);
+}
+async function refresh(manual) {
+  syncState = 'sync';
+  try {
+    const r = await fetchApi(); store(r.data, r.sha); syncState = 'ok';
+  } catch (e) {
+    try {
+      const r = await fetch(RAW + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw 0; store(await r.json(), null); syncState = 'ok';
+    } catch (e2) {
+      if (!data) { try { const r = await fetch('data.json', { cache: 'no-store' }); data = await r.json(); } catch (e3) {} }
+      syncState = 'offline';
+    }
+  }
+  render();
+  if (manual) toast(syncState === 'ok' ? 'Messages à jour ✓' : 'Hors ligne : je garde la dernière version');
+}
+
+async function commit(mutate, msg) {
+  if (!token) { toast('Active le mode admin dans les réglages'); return false; }
+  toast('Enregistrement…', 8000);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      let base = { data, sha };
+      if (attempt > 0 || !sha) base = await fetchApi();
+      const next = clone(base.data); mutate(next); next.updated = new Date().toISOString();
+      const r = await fetch(API, {
+        method: 'PUT',
+        headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Messages types : ' + msg, content: b64enc(JSON.stringify(next, null, 1) + '\n'), sha: base.sha, branch: REPO.branch })
+      });
+      if (r.status === 409 || r.status === 422) continue; // quelqu'un a modifié en même temps : on recharge et on recommence
+      if (r.status === 401 || r.status === 403 || r.status === 404) { toast('Clé GitHub refusée : vérifie-la dans les réglages', 3500); return false; }
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json(); store(next, j.content.sha); syncState = 'ok';
+      render(); toast("Enregistré pour toute l'équipe ✓", 2200); return true;
+    } catch (e) { toast('Pas réussi à enregistrer (réseau ?). Réessaie.', 3000); return false; }
+  }
+  toast('Conflit : recharge et réessaie', 3000); return false;
+}
+
+/* ---------- copier ---------- */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta);
+  ta.focus(); ta.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); return ok;
+}
+async function onCopy(btn, id) {
+  const f = findMsg(id); if (!f) return;
+  const ok = await copyText(f.m.text);
+  if (!ok) { toast('Copie impossible, reste appuyé sur le texte'); return; }
+  const counts = ls.get('dm_counts', {}); counts[id] = (counts[id] || 0) + 1; ls.set('dm_counts', counts);
+  btn.classList.add('done'); btn.innerHTML = 'Copié ✓';
+  setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = copyLabel; }, 1600);
+  toast(hasTodo(f.m.text) ? 'Copié ! Pense à remplacer les [crochets]' : 'Copié ! Colle-le dans le DM', 2200);
+}
+const copyLabel = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Copier';
+
+/* ---------- affichage ---------- */
+function msgCard(m, catName) {
+  return `<div class="card">
+    ${catName ? `<div class="from">${esc(catName)}</div>` : ''}
+    <div class="hd"><div class="t">${esc(m.title)}</div>${hasTodo(m.text) ? '<span class="badge">à compléter</span>' : ''}</div>
+    <div class="tx" data-tx>${hl(m.text)}</div>
+    <div class="row"><button class="copy" data-copy="${esc(m.id)}">${copyLabel}</button>${editMode ? `<button class="edit" data-edit="${esc(m.id)}" aria-label="Modifier"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>` : ''}</div>
+  </div>`;
+}
+function statusLine() {
+  const s = syncState === 'ok' ? `À jour · ${ago(lastSync)}` : syncState === 'sync' ? 'Mise à jour…' : syncState === 'offline' ? `Hors ligne · version ${ago(lastSync) || 'enregistrée'}` : '';
+  return `<div class="status">${s}${editMode ? ' · Mode édition' : ''}</div>`;
+}
+function route() { const h = location.hash.replace(/^#\/?/, ''); return h.startsWith('c/') ? { cat: decodeURIComponent(h.slice(2)) } : {}; }
+
+function render() {
+  const app = $('#app');
+  $('#pen').hidden = !token; $('#pen').classList.toggle('on', editMode);
+  if (!data) { app.innerHTML = '<div class="empty">Chargement…</div>'; return; }
+  const r = route();
+  const cat = r.cat && findCat(r.cat);
+  $('#back').hidden = !cat;
+  if (cat) {
+    $('#title').textContent = cat.name;
+    app.innerHTML = (cat.messages.length ? cat.messages.map(m => msgCard(m)).join('') : '<div class="empty">Aucun message ici pour l\'instant.</div>')
+      + (editMode ? `<button class="btn" data-newmsg="${esc(cat.id)}">+ Nouveau message</button><button class="btn" style="margin-top:10px" data-editcat="${esc(cat.id)}">Modifier la catégorie</button>` : '')
+      + statusLine();
+    afterRender(); return;
+  }
+  $('#title').textContent = 'Messages types';
+  app.innerHTML = `<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chercher un message (hôtel, prix, jet ski…)" autocomplete="off" value="${esc(query)}"></div><div id="home"></div>`;
+  $('#q').addEventListener('input', e => { query = e.target.value; renderHome(); });
+  renderHome();
+}
+function renderHome() {
+  const box = $('#home'); if (!box) return;
+  const q = norm(query.trim());
+  if (q) {
+    const words = q.split(/\s+/);
+    const res = [];
+    for (const c of data.categories) for (const m of c.messages) {
+      const hay = norm(c.name + ' ' + m.title + ' ' + m.text);
+      if (words.every(w => hay.includes(w))) res.push(msgCard(m, c.emoji + ' ' + c.name));
+    }
+    box.innerHTML = res.length ? res.join('') : '<div class="empty">Rien trouvé 🤷‍♂️</div>';
+    afterRender(); return;
+  }
+  const counts = ls.get('dm_counts', {});
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([id]) => findMsg(id)).filter(Boolean).slice(0, 3);
+  box.innerHTML =
+    (top.length ? `<div class="sec">Tes plus utilisés</div>` + top.map(f => msgCard(f.m, f.c.emoji + ' ' + f.c.name)).join('') : '')
+    + `<div class="sec">Catégories</div><div class="grid">`
+    + data.categories.map(c => `<button class="cat" data-cat="${esc(c.id)}"><span class="emo">${esc(c.emoji || '💬')}</span><span class="nm">${esc(c.name)}</span><span class="nb">${c.messages.length} message${c.messages.length > 1 ? 's' : ''}</span></button>`).join('')
+    + (editMode ? `<button class="cat add" data-newcat>+ Nouvelle catégorie</button>` : '')
+    + `</div>` + statusLine();
+  afterRender();
+}
+function afterRender() {
+  document.querySelectorAll('[data-tx]').forEach(el => {
+    if (el.scrollHeight > el.clientHeight + 2 && !el.nextElementSibling?.classList.contains('more')) {
+      const b = document.createElement('button'); b.className = 'more'; b.textContent = 'Voir tout ▾';
+      b.onclick = () => { const o = el.classList.toggle('open'); b.textContent = o ? 'Réduire ▴' : 'Voir tout ▾'; };
+      el.after(b);
+    }
+  });
+}
+
+/* ---------- clics ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.copy) return onCopy(t, t.dataset.copy);
+  if (t.dataset.cat) { query = ''; location.hash = '#/c/' + encodeURIComponent(t.dataset.cat); return; }
+  if (t.dataset.edit) return msgForm(t.dataset.edit);
+  if ('newmsg' in t.dataset) return msgForm(null, t.dataset.newmsg);
+  if ('newcat' in t.dataset) return catForm(null);
+  if (t.dataset.editcat) return catForm(t.dataset.editcat);
+});
+$('#back').onclick = () => { if (history.length > 1) history.back(); else location.hash = ''; };
+$('#gear').onclick = settings;
+$('#pen').onclick = () => { editMode = !editMode; render(); toast(editMode ? 'Mode édition : tu peux ajouter et modifier' : 'Mode édition fermé'); };
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+
+/* ---------- feuille du bas ---------- */
+function openSheet(html) {
+  $('#sheet').innerHTML = '<div class="grab"></div>' + html;
+  $('#veil').classList.add('show'); $('#sheet').classList.add('show');
+}
+function closeSheet() { $('#veil').classList.remove('show'); $('#sheet').classList.remove('show'); }
+$('#veil').onclick = closeSheet;
+function armDanger(btn, fn) {
+  if (btn.classList.contains('arm')) return fn();
+  btn.classList.add('arm'); const old = btn.textContent; btn.textContent = 'Appuie encore pour confirmer';
+  setTimeout(() => { btn.classList.remove('arm'); btn.textContent = old; }, 3500);
+}
+function move(arr, i, d) { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
+
+function msgForm(id, catId) {
+  const f = id ? findMsg(id) : null;
+  const m = f ? f.m : { title: '', text: '' };
+  const cid = f ? f.c.id : catId;
+  openSheet(`<h2 class="anton">${f ? 'Modifier le message' : 'Nouveau message'}</h2>
+    <label>Titre (pour le retrouver)</label><input id="f_t" value="${esc(m.title)}" placeholder="Ex : Hôtels que je recommande">
+    <label>Message à envoyer</label><textarea id="f_x" placeholder="Le texte qui sera copié…">${esc(m.text)}</textarea>
+    <div class="hint">Astuce : mets entre [crochets] ce qu'il faut adapter avant d'envoyer, ex. [prénom], [soirée]. Ça s'affiche en rouge.</div>
+    <label>Catégorie</label><select id="f_c">${data.categories.map(c => `<option value="${esc(c.id)}" ${c.id === cid ? 'selected' : ''}>${esc(c.emoji + ' ' + c.name)}</option>`).join('')}</select>
+    <div class="acts"><button class="pri" id="f_save">Enregistrer pour l'équipe</button>
+    ${f ? '<button id="f_up">↑ Monter</button><button id="f_dn">↓ Descendre</button><button class="danger" id="f_del">Supprimer</button>' : ''}</div>`);
+  $('#f_save').onclick = async () => {
+    const title = $('#f_t').value.trim(), text = $('#f_x').value.replace(/\s+$/, ''), to = $('#f_c').value;
+    if (!title || !text) return toast('Il faut un titre et un message');
+    const mid = id || uid(to);
+    const ok = await commit(d => {
+      let old = null;
+      for (const c of d.categories) { const i = c.messages.findIndex(x => x.id === mid); if (i >= 0) { old = { c, i }; break; } }
+      const target = d.categories.find(c => c.id === to) || d.categories[0];
+      const obj = { id: mid, title, text };
+      if (old && old.c === target) old.c.messages[old.i] = obj;
+      else { if (old) old.c.messages.splice(old.i, 1); target.messages.push(obj); }
+    }, (id ? 'modif « ' : 'ajout « ') + title + ' »');
+    if (ok) closeSheet();
+  };
+  if (f) {
+    const mv = d => commit(dd => { for (const c of dd.categories) { const i = c.messages.findIndex(x => x.id === id); if (i >= 0) { move(c.messages, i, d); break; } } }, 'ordre « ' + m.title + ' »');
+    $('#f_up').onclick = async () => { if (await mv(-1)) closeSheet(); };
+    $('#f_dn').onclick = async () => { if (await mv(1)) closeSheet(); };
+    $('#f_del').onclick = e => armDanger(e.target, async () => {
+      if (await commit(d => { for (const c of d.categories) c.messages = c.messages.filter(x => x.id !== id); }, 'suppression « ' + m.title + ' »')) closeSheet();
+    });
+  }
+}
+
+function catForm(id) {
+  const c = id ? findCat(id) : null;
+  openSheet(`<h2 class="anton">${c ? 'Modifier la catégorie' : 'Nouvelle catégorie'}</h2>
+    <label>Emoji</label><input id="c_e" value="${esc(c ? c.emoji : '💬')}" maxlength="8" style="width:90px;font-size:24px;text-align:center">
+    <label>Nom</label><input id="c_n" value="${esc(c ? c.name : '')}" placeholder="Ex : Pool parties">
+    <div class="acts"><button class="pri" id="c_save">Enregistrer pour l'équipe</button>
+    ${c ? `<button id="c_up">← Avant</button><button id="c_dn">Après →</button><button class="danger" id="c_del">Supprimer${c.messages.length ? ' (et ses ' + c.messages.length + ' messages)' : ''}</button>` : ''}</div>`);
+  $('#c_save').onclick = async () => {
+    const name = $('#c_n').value.trim(), emoji = $('#c_e').value.trim() || '💬';
+    if (!name) return toast('Donne un nom à la catégorie');
+    const cid = id || uid('cat');
+    const ok = await commit(d => {
+      const ex = d.categories.find(x => x.id === cid);
+      if (ex) { ex.name = name; ex.emoji = emoji; } else d.categories.push({ id: cid, emoji, name, messages: [] });
+    }, (id ? 'catégorie modifiée « ' : 'nouvelle catégorie « ') + name + ' »');
+    if (ok) { closeSheet(); if (!id) location.hash = '#/c/' + encodeURIComponent(cid); }
+  };
+  if (c) {
+    const mv = d => commit(dd => { const i = dd.categories.findIndex(x => x.id === id); if (i >= 0) move(dd.categories, i, d); }, 'ordre des catégories');
+    $('#c_up').onclick = async () => { if (await mv(-1)) closeSheet(); };
+    $('#c_dn').onclick = async () => { if (await mv(1)) closeSheet(); };
+    $('#c_del').onclick = e => armDanger(e.target, async () => {
+      if (await commit(d => { d.categories = d.categories.filter(x => x.id !== id); }, 'suppression catégorie « ' + c.name + ' »')) { closeSheet(); location.hash = ''; }
+    });
+  }
+}
+
+function settings() {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  openSheet(`<h2 class="anton">Réglages</h2>
+    <button class="opt" id="s_share"><span class="ic">📲</span><span>Partager l'appli à l'équipe<small>Envoie le lien à tes stagiaires</small></span></button>
+    <button class="opt" id="s_sync"><span class="ic">🔄</span><span>Recharger les messages<small>${syncState === 'ok' ? 'À jour · ' + ago(lastSync) : 'Dernière version : ' + (ago(lastSync) || 'inconnue')}</small></span></button>
+    <div class="opt" style="display:block"><div style="display:flex;gap:12px;align-items:center"><span class="ic">📌</span><span>Mettre sur l'écran d'accueil</span></div>
+      <ol class="steps">${ios ? '<li>Ouvre ce lien dans <b>Safari</b></li><li>Appuie sur le bouton <b>Partager</b> (le carré avec la flèche ⬆️)</li><li>Choisis <b>« Sur l\'écran d\'accueil »</b> puis <b>Ajouter</b></li>' : '<li>Ouvre ce lien dans Chrome</li><li>Menu ⋮ puis <b>« Ajouter à l\'écran d\'accueil »</b></li>'}</ol></div>
+    <div class="opt" style="display:block"><div style="display:flex;gap:12px;align-items:center"><span class="ic">🔑</span><span>Mode admin<small>Pour ajouter et modifier les messages de toute l'équipe</small></span></div>
+      ${token ? `<p class="ok" style="margin:10px 0 6px">Admin activé sur ce téléphone ✓</p><div class="hint">Appuie sur le crayon en haut pour passer en mode édition.</div><div class="acts"><button class="danger" id="s_off">Désactiver sur ce téléphone</button></div>`
+      : `<label>Clé GitHub</label><input id="s_tok" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="acts"><button class="pri" id="s_on">Activer</button></div><div class="hint">Seulement pour toi (ou les personnes à qui tu donnes le droit de modifier). Les autres voient les messages sans clé.</div>`}
+    </div>`);
+  $('#s_share').onclick = async () => {
+    const data = { title: 'Messages types · Luffy Malta', text: "L'appli des messages types pour répondre aux DM 👇", url: APP_URL };
+    if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
+    else if (await copyText(APP_URL)) toast('Lien copié ✓');
+  };
+  $('#s_sync').onclick = () => { closeSheet(); refresh(true); };
+  if (token) $('#s_off').onclick = e => armDanger(e.target, () => { token = ''; ls.del('dm_token'); editMode = false; closeSheet(); render(); toast('Mode admin désactivé'); });
+  else $('#s_on').onclick = async () => {
+    const v = $('#s_tok').value.trim(); if (!v) return;
+    toast('Vérification…', 6000);
+    try {
+      const r = await fetch(API + '?ref=' + REPO.branch, { headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + v }, cache: 'no-store' });
+      if (!r.ok) throw 0;
+      token = v; ls.set('dm_token', v); editMode = true; closeSheet(); refresh(); toast('Admin activé ✓ Tu peux modifier', 2500);
+    } catch (e) { toast('Clé refusée : vérifie-la', 3000); }
+  };
+}
+
+/* ---------- bandeau d'installation iPhone ---------- */
+(function () {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (!ios || standalone || ls.get('dm_noinstall', false)) return;
+  const d = document.createElement('div'); d.className = 'install';
+  d.innerHTML = '📌 Ajoute l\'appli à ton écran d\'accueil : bouton <b>Partager ⬆️</b> en bas de Safari, puis <b>« Sur l\'écran d\'accueil »</b>.<button class="x" aria-label="Fermer">✕</button>';
+  d.querySelector('.x').onclick = () => { d.remove(); ls.set('dm_noinstall', true); };
+  document.body.appendChild(d);
+})();
+
+/* ---------- démarrage ---------- */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastSync > 60000) refresh(); });
+render();
+refresh();
+</script>
+</body>
+</html>

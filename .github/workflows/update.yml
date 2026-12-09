@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths-ignore:
+      - "messages/data.json"  # les messages types se mettent à jour sans relancer le robot
 
 permissions:
   contents: write

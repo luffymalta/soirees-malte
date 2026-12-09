@@ -1,0 +1,265 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "accueil",
+   "emoji": "👋",
+   "name": "Premier contact",
+   "messages": [
+    {
+     "id": "accueil-bienvenue",
+     "title": "Bienvenue",
+     "text": "Hello ! 👋 Merci pour ton message !\nDis-moi tout : vous venez quand à Malte et vous êtes combien ? Je te fais un programme aux petits oignons 🔥"
+    },
+    {
+     "id": "accueil-demander-les-infos",
+     "title": "Demander les infos",
+     "text": "Pour te conseiller au mieux, j'ai besoin de 3 petites infos 👇\n📅 Tes dates (arrivée → départ)\n👥 Vous êtes combien\n💶 Votre budget environ par personne\n\nEt vous êtes plutôt grosses boîtes, pool party, rooftop, bateau… ? 😏"
+    },
+    {
+     "id": "accueil-relance-pas-de-reponse",
+     "title": "Relance (pas de réponse)",
+     "text": "Hey ! Je reviens vers toi pour tes soirées à Malte 😊\nLes places partent vite, surtout le week-end. Tu as pu en parler avec ton groupe ?"
+    },
+    {
+     "id": "accueil-reponse-en-anglais",
+     "title": "Réponse en anglais",
+     "text": "Hi! 👋 Thanks for your message!\nWhen are you coming to Malta and how many of you are there?\nAll the parties are here, at the best prices 👇\nhttps://luffymalta.github.io/soirees-malte/"
+    }
+   ]
+  },
+  {
+   "id": "soirees",
+   "emoji": "🎉",
+   "name": "Soirées",
+   "messages": [
+    {
+     "id": "soirees-toutes-les-soirees-lien-page",
+     "title": "Toutes les soirées (lien page)",
+     "text": "Toutes les soirées sont ici, mises à jour en direct 👇\nhttps://luffymalta.github.io/soirees-malte/\n\nTu mets tes dates dans « Tu viens quand ? » et tu vois tout ce qui se passe pendant ton séjour 🔥"
+    },
+    {
+     "id": "soirees-c-est-quoi-la-meilleure-soiree",
+     "title": "C'est quoi la meilleure soirée ?",
+     "text": "Ça dépend de ton style 😏 Tu préfères grosse boîte à Paceville, soirée à thème ou plutôt rooftop chic ?\nDis-moi et je te sors LA soirée qu'il te faut.\n\nSinon mon Top 10 des incontournables est en haut de ma page 👇\nhttps://luffymalta.github.io/soirees-malte/"
+    },
+    {
+     "id": "soirees-soirees-de-ce-soir",
+     "title": "Soirées de ce soir",
+     "text": "Pour ce soir, les soirées dispo sont tout en haut de la page 👇\nhttps://luffymalta.github.io/soirees-malte/\n\nTu réserves en ligne en 2 minutes et ton billet arrive direct par mail ✅"
+    },
+    {
+     "id": "soirees-ou-sont-les-soirees",
+     "title": "Où sont les soirées ?",
+     "text": "La plupart des soirées sont à Paceville (St Julian's), le quartier de la fête à Malte 🎉\nTout se fait à pied, les boîtes sont collées les unes aux autres."
+    },
+    {
+     "id": "soirees-age-minimum",
+     "title": "Âge minimum",
+     "text": "L'entrée est à partir de [âge] ans, avec une pièce d'identité obligatoire 🪪"
+    },
+    {
+     "id": "soirees-dress-code",
+     "title": "Dress code",
+     "text": "Pour [soirée], le dress code c'est : [dress code] 👌"
+    }
+   ]
+  },
+  {
+   "id": "nouvel-an",
+   "emoji": "🎆",
+   "name": "Nouvel An",
+   "messages": [
+    {
+     "id": "nouvel-an-les-3-soirees-du-nouvel-an",
+     "title": "Les 3 soirées du Nouvel An",
+     "text": "Pour le Nouvel An à Malte, t'as 3 soirées 🎆\n\n🥂 New Year at Infinity by Hugo's : rooftop avec vue sur les feux d'artifice, dress code élégant. Dès 60 € (formule buffet + soirée : 150 €)\n🌍 New Year at Twenty Two : thème international. Dès 50 €\n🎭 Toy Room NYE, la plus grosse boîte de Paceville : grand show avant minuit. Dès 35 € (VIP : 100 €)\n\n⚠️ Les prix montent par paliers au fur et à mesure que les places partent : plus tu réserves tôt, moins tu paies 😉\n\nTout est ici 👇\nhttps://luffymalta.github.io/soirees-malte/"
+    },
+    {
+     "id": "nouvel-an-hugo-s-infinity",
+     "title": "Hugo's (Infinity)",
+     "text": "🥂 New Year at Infinity by Hugo's\nRooftop avec vue sur les feux d'artifice de St Julian's, dress code élégant.\n\n💶 Le prix monte par paliers : 60 → 70 → 80 → 90 €\n🍽️ Formule buffet + soirée : 150 €\n\nRéserve ici 👉 https://www.getyourtickets.com/event/life-events-ltd/new-year-at-infinity-by-hugo-s/RLAAEAI2"
+    },
+    {
+     "id": "nouvel-an-twenty-two",
+     "title": "Twenty Two",
+     "text": "🌍 New Year at Twenty Two\nSoirée au thème international pour passer à 2027 🎆\n\n💶 Le prix monte par paliers : 50 → 60 → 70 → 80 €\n\nRéserve ici 👉 https://www.getyourtickets.com/event/life-events-ltd/new-year-at-twentytwo/RLAAEAI2"
+    },
+    {
+     "id": "nouvel-an-toy-room",
+     "title": "Toy Room",
+     "text": "🎭 Toy Room NYE · The Midnight Show\nLa plus grosse boîte de Paceville : grand show avant minuit, confettis, performances toute la nuit 🔥\n\n💶 Le prix monte par paliers : 35 → 45 → 50 €\n👑 VIP : 100 €\n\nRéserve ici 👉 https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2"
+    },
+    {
+     "id": "nouvel-an-le-prix-va-monter",
+     "title": "Le prix va monter",
+     "text": "Petit rappel ⏳ Le prix de [soirée] passe bientôt au palier suivant.\nSi tu réserves maintenant tu restes à [prix] €, après ce sera [prix suivant] €."
+    }
+   ]
+  },
+  {
+   "id": "reserver",
+   "emoji": "🎟️",
+   "name": "Réserver & payer",
+   "messages": [
+    {
+     "id": "reserver-comment-reserver",
+     "title": "Comment réserver",
+     "text": "C'est super simple 👇\n1️⃣ Tu vas sur https://luffymalta.github.io/soirees-malte/\n2️⃣ Tu choisis ta soirée et tu cliques sur « Réserver »\n3️⃣ Tu paies en ligne, c'est sécurisé\n4️⃣ Ton billet arrive direct par mail ✅\n\nLe jour J, tu montres ton billet sur ton téléphone à l'entrée 📱"
+    },
+    {
+     "id": "reserver-lien-direct-d-une-soiree",
+     "title": "Lien direct d'une soirée",
+     "text": "Voilà le lien pour [soirée] 👉 [lien]\nTu réserves en 2 minutes et ton billet arrive par mail ✅"
+    },
+    {
+     "id": "reserver-paiement",
+     "title": "Paiement",
+     "text": "Le paiement se fait en ligne, directement sur le site de billetterie au moment de la réservation. C'est rapide et sécurisé ✅"
+    },
+    {
+     "id": "reserver-billet-pas-recu",
+     "title": "Billet pas reçu",
+     "text": "Pas de panique 😊 Regarde dans tes spams / courriers indésirables, il arrive souvent là.\nToujours rien ? Envoie-moi le nom et le mail utilisés pour la réservation et je regarde ça direct 👍"
+    },
+    {
+     "id": "reserver-reservation-de-groupe",
+     "title": "Réservation de groupe",
+     "text": "Vous êtes un groupe ? 🙌 Envoie-moi le nombre de personnes et la soirée qui vous tente, je vois ce que je peux faire pour vous : [avantage groupe]"
+    }
+   ]
+  },
+  {
+   "id": "logement",
+   "emoji": "🏨",
+   "name": "Logement",
+   "messages": [
+    {
+     "id": "logement-quel-quartier-choisir",
+     "title": "Quel quartier choisir ?",
+     "text": "Pour faire la fête, le mieux c'est St Julian's / Paceville : t'es à pied des boîtes et tu rentres facile 🎉\nSi tu veux un peu plus calme, Sliema est juste à côté (10 min en Bolt, ou une belle balade le long de la mer 🌊).\nPetit budget : St Paul's Bay / Bugibba, c'est moins cher mais plus loin des soirées (compte un Bolt pour rentrer)."
+    },
+    {
+     "id": "logement-hotels-que-je-recommande",
+     "title": "Hôtels que je recommande",
+     "text": "Mes hôtels préférés pour un séjour soirées 👇\n🏨 [Hôtel 1] : [pourquoi]\n🏨 [Hôtel 2] : [pourquoi]\n🏨 [Hôtel 3] : [pourquoi]\n\nDis-moi ton budget et je te dis lequel prendre 😉"
+    },
+    {
+     "id": "logement-hotel-ou-appart",
+     "title": "Hôtel ou appart ?",
+     "text": "Si vous êtes un groupe, un appart (Airbnb / Booking) à St Julian's ou Sliema revient souvent moins cher qu'un hôtel 🏠\nSeul ou à deux, un hôtel près de Paceville c'est le plus pratique pour rentrer de soirée."
+    }
+   ]
+  },
+  {
+   "id": "activites",
+   "emoji": "🚤",
+   "name": "Activités",
+   "messages": [
+    {
+     "id": "activites-toutes-les-activites-prix",
+     "title": "Toutes les activités + prix",
+     "text": "Les activités que je peux te réserver 👇\n🌊 Jet ski : dès 25 €\n🏝️ Excursion à Comino : 60 €\n🏜️ Quad / buggy au coucher du soleil : dès 115 €\n🪂 Parachute ascensionnel : 45 €\n🛶 Kayak : dès 15 €\n⛵ Bateau sans permis : dès 230 €\n\nDis-moi ce qui te tente et je m'occupe de tout 😉"
+    },
+    {
+     "id": "activites-comino-blue-lagoon",
+     "title": "Comino / Blue Lagoon",
+     "text": "🏝️ L'excursion à Comino, c'est LE truc à faire à Malte : le Blue Lagoon, eau turquoise 🤩\n💶 60 €\n[Infos : heure de départ, durée, ce qui est inclus]"
+    },
+    {
+     "id": "activites-jet-ski",
+     "title": "Jet ski",
+     "text": "🌊 Le jet ski c'est à partir de 25 € ([durée]).\nTu veux que je te réserve un créneau ? Dis-moi le jour et vous êtes combien 🔥"
+    },
+    {
+     "id": "activites-bateau-sans-permis",
+     "title": "Bateau sans permis",
+     "text": "⛵ Bateau sans permis à partir de 230 € pour [durée / nombre de personnes].\nParfait en groupe pour aller se baigner dans les criques 😍"
+    }
+   ]
+  },
+  {
+   "id": "prix",
+   "emoji": "💶",
+   "name": "Prix & budget",
+   "messages": [
+    {
+     "id": "prix-prix-de-l-alcool",
+     "title": "Prix de l'alcool",
+     "text": "Malte, c'est les prix les plus doux d'Europe pour faire la fête 🍹\n🥃 Dès 0,30 € le shooter dans certains bars de Paceville\n🍸 5-6 € le verre en boîte\n🍾 90-150 € la bouteille en boîte\n[à vérifier avant d'envoyer]"
+    },
+    {
+     "id": "prix-c-est-trop-cher",
+     "title": "« C'est trop cher »",
+     "text": "Je comprends 😊 Petite astuce : les prix des soirées montent par paliers, donc plus tu réserves tôt, moins tu paies.\nDis-moi ton budget et je te trouve les meilleures soirées qui rentrent dedans 👌"
+    },
+    {
+     "id": "prix-budget-pour-la-semaine",
+     "title": "Budget pour la semaine",
+     "text": "Avec [budget] € par personne, tu peux faire [nombre] soirées + [activité] 🔥\nJe te prépare le programme ?"
+    }
+   ]
+  },
+  {
+   "id": "pratique",
+   "emoji": "✈️",
+   "name": "Infos pratiques",
+   "messages": [
+    {
+     "id": "pratique-vols-venir-a-malte",
+     "title": "Vols / venir à Malte",
+     "text": "Malte c'est tout près ✈️\nVols directs depuis toute l'Europe, compte 80 à 200 € A/R si tu réserves en avance.\nSi t'es européen, pas besoin de passeport : ta carte d'identité suffit 🪪"
+    },
+    {
+     "id": "pratique-se-deplacer-sur-l-ile",
+     "title": "Se déplacer sur l'île",
+     "text": "Pour bouger, le plus simple c'est Bolt, Uber ou eCabs 🚕\nLes bus marchent aussi mais ils sont souvent en retard 😅"
+    },
+    {
+     "id": "pratique-aeroport-paceville",
+     "title": "Aéroport → Paceville",
+     "text": "Depuis l'aéroport, compte environ 20-25 min en Bolt ou taxi jusqu'à St Julian's / Paceville 🚕"
+    }
+   ]
+  },
+  {
+   "id": "apres",
+   "emoji": "🙏",
+   "name": "Après la réservation",
+   "messages": [
+    {
+     "id": "apres-merci-c-est-reserve",
+     "title": "Merci, c'est réservé",
+     "text": "Top, c'est réservé ! 🔥 Merci pour ta confiance.\nSi t'as la moindre question avant ou pendant ton séjour, écris-moi ici. On se voit sur place 🍾"
+    },
+    {
+     "id": "apres-rappel-la-veille",
+     "title": "Rappel la veille",
+     "text": "Hello ! Petit rappel : demain c'est [soirée] 🎉\nOuverture des portes à [heure].\nN'oublie pas ta pièce d'identité et ton billet sur ton téléphone 📱"
+    },
+    {
+     "id": "apres-apres-la-soiree",
+     "title": "Après la soirée",
+     "text": "Alors, c'était comment ?! 😍\nSi t'as des photos ou vidéos, identifie @luffy.malta en story, je repartage 🔥"
+    }
+   ]
+  },
+  {
+   "id": "recrutement",
+   "emoji": "🧑‍💼",
+   "name": "Devenir promoteur",
+   "messages": [
+    {
+     "id": "recrutement-infos-sur-le-poste",
+     "title": "Infos sur le poste",
+     "text": "Tu veux bosser à Malte cette saison ? 🔥 On recrute des promoteurs pour Life Events.\nLe job : [missions]\nRémunération : [rémunération]\nPériode : de [mois] à [mois]\n\nEnvoie-moi ton prénom, ton âge, tes dates de dispo et ton Insta, et je te rappelle pour un petit entretien 📞"
+    },
+    {
+     "id": "recrutement-logement-promoteurs",
+     "title": "Logement promoteurs",
+     "text": "Pour le logement, on travaille avec une agence partenaire à Malte : appartements partagés de 4 à 6 personnes, à partir de [prix] €/mois 🏠\nJe peux te mettre en contact 👍"
+    }
+   ]
+  }
+ ]
+}
