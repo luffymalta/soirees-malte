@@ -11,36 +11,6 @@
   "top10": [],
   "events": [
     {
-      "slug": "follow-papagayo",
-      "name": "Follow - Papagayo",
-      "start": "2026-12-10T23:00:00+01:00",
-      "end": "2026-12-11T04:00:00+01:00",
-      "doors": null,
-      "place": "Papagayo Tenerife",
-      "dest": "Tenerife",
-      "img": "img/follow-papagayo.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/follow-papagayo/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
-      "slug": "love-night-papagayo",
-      "name": "LOVE NIGHT — PAPAGAYO ❤️‍🔥",
-      "start": "2026-12-10T23:00:00+01:00",
-      "end": "2026-12-11T04:00:00+01:00",
-      "doors": null,
-      "place": "Av. Rafael Puig Lluvina, 2, 38",
-      "dest": "Tenerife",
-      "img": "img/love-night-papagayo.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/love-night-papagayo/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
       "slug": "la-loka-papagayo",
       "name": "La loka - Papagayo",
       "start": "2026-12-11T23:00:00+01:00",
@@ -170,6 +140,36 @@
       "dest": "Tenerife",
       "img": "img/move-on.jpg",
       "link": "https://www.getyourtickets.com/event/events-lab/move-on/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
+    },
+    {
+      "slug": "follow-papagayo",
+      "name": "Follow - Papagayo",
+      "start": "2026-12-17T23:00:00+01:00",
+      "end": "2026-12-18T04:00:00+01:00",
+      "doors": null,
+      "place": "Papagayo Tenerife",
+      "dest": "Tenerife",
+      "img": "img/follow-papagayo.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/follow-papagayo/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
+    },
+    {
+      "slug": "love-night-papagayo",
+      "name": "LOVE NIGHT — PAPAGAYO ❤️‍🔥",
+      "start": "2026-12-17T23:00:00+01:00",
+      "end": "2026-12-18T04:00:00+01:00",
+      "doors": null,
+      "place": "Av. Rafael Puig Lluvina, 2, 38",
+      "dest": "Tenerife",
+      "img": "img/love-night-papagayo.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/love-night-papagayo/RLAAEAI2",
       "line": "",
       "from": null,
       "extra": "",
@@ -316,5 +316,5 @@
       "tag": ""
     }
   ],
-  "updated": "2026-12-10T19:05+01:00"
+  "updated": "2026-12-11T10:14+01:00"
 }
