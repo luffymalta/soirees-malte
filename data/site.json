@@ -11,15 +11,15 @@
   "top10": [],
   "events": [
     {
-      "slug": "la-loka-papagayo",
-      "name": "La loka - Papagayo",
+      "slug": "vibras",
+      "name": "Vibras",
       "start": "2026-12-11T23:00:00+01:00",
-      "end": "2026-12-12T04:00:00+01:00",
+      "end": "2026-12-12T05:00:00+01:00",
       "doors": null,
-      "place": "Papagayo Tenerife",
+      "place": "Av. Rafael Puig Lluvina, 2",
       "dest": "Tenerife",
-      "img": "img/la-loka-papagayo.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/la-loka-papagayo/RLAAEAI2",
+      "img": "img/vibras.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/vibras/RLAAEAI2",
       "line": "",
       "from": null,
       "extra": "",
@@ -71,21 +71,6 @@
       "tag": ""
     },
     {
-      "slug": "glow-night-el-nido",
-      "name": "Glow Night - El Nido",
-      "start": "2026-12-13T23:00:00+01:00",
-      "end": "2026-12-14T04:00:00+01:00",
-      "doors": null,
-      "place": "Papagayo Tenerife",
-      "dest": "Tenerife",
-      "img": "img/glow-night-el-nido.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/glow-night-el-nido/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
       "slug": "piknik-papagayo",
       "name": "Piknik - Papagayo",
       "start": "2026-12-13T23:00:00+01:00",
@@ -110,6 +95,21 @@
       "dest": "Tenerife",
       "img": "img/tumbao.jpg",
       "link": "https://www.getyourtickets.com/event/events-lab/tumbao/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
+    },
+    {
+      "slug": "glow-night-el-nido",
+      "name": "Glow Night - El Nido",
+      "start": "2026-12-13T23:00:00+01:00",
+      "end": "2026-12-14T04:00:00+01:00",
+      "doors": null,
+      "place": "Papagayo Tenerife",
+      "dest": "Tenerife",
+      "img": "img/glow-night-el-nido.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/glow-night-el-nido/RLAAEAI2",
       "line": "",
       "from": null,
       "extra": "",
@@ -226,31 +226,6 @@
       }
     },
     {
-      "slug": "toy-room-nye-2027-the-midnight-show",
-      "name": "Toy Room NYE · The Midnight Show",
-      "start": "2026-12-31T21:00:00+01:00",
-      "end": "2027-01-01T04:00:00+01:00",
-      "doors": null,
-      "place": "Toy Room Malta",
-      "dest": "Malta",
-      "img": "img/toy-room-nye-2027-the-midnight-show.jpg",
-      "link": "https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2",
-      "line": {
-        "fr": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
-        "en": "Grand theatrical show before midnight, confetti, performances all night",
-        "it": "Grande show teatrale prima di mezzanotte, coriandoli, performance tutta la notte",
-        "es": "Gran show teatral antes de medianoche, confeti, actuaciones toda la noche"
-      },
-      "from": null,
-      "extra": "",
-      "tag": {
-        "fr": "Nouvel An",
-        "en": "New Year's Eve",
-        "it": "Capodanno",
-        "es": "Nochevieja"
-      }
-    },
-    {
       "slug": "new-year-at-infinity-by-hugo-s",
       "name": "New Year at Infinity by Hugo's",
       "start": "2026-12-31T21:00:00+01:00",
@@ -265,6 +240,31 @@
         "en": "Rooftop with views of the St Julian's fireworks · elegant dress code",
         "it": "Rooftop con vista sui fuochi d'artificio di St Julian's · dress code elegante",
         "es": "Rooftop con vistas a los fuegos artificiales de St Julian's · dress code elegante"
+      },
+      "from": null,
+      "extra": "",
+      "tag": {
+        "fr": "Nouvel An",
+        "en": "New Year's Eve",
+        "it": "Capodanno",
+        "es": "Nochevieja"
+      }
+    },
+    {
+      "slug": "toy-room-nye-2027-the-midnight-show",
+      "name": "Toy Room NYE · The Midnight Show",
+      "start": "2026-12-31T21:00:00+01:00",
+      "end": "2027-01-01T04:00:00+01:00",
+      "doors": null,
+      "place": "Toy Room Malta",
+      "dest": "Malta",
+      "img": "img/toy-room-nye-2027-the-midnight-show.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2",
+      "line": {
+        "fr": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
+        "en": "Grand theatrical show before midnight, confetti, performances all night",
+        "it": "Grande show teatrale prima di mezzanotte, coriandoli, performance tutta la notte",
+        "es": "Gran show teatral antes de medianoche, confeti, actuaciones toda la noche"
       },
       "from": null,
       "extra": "",
@@ -316,5 +316,5 @@
       "tag": ""
     }
   ],
-  "updated": "2026-12-11T10:14+01:00"
+  "updated": "2026-12-12T03:30+01:00"
 }
