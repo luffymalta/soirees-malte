@@ -11,36 +11,6 @@
   "top10": [],
   "events": [
     {
-      "slug": "vibras",
-      "name": "Vibras",
-      "start": "2026-12-11T23:00:00+01:00",
-      "end": "2026-12-12T05:00:00+01:00",
-      "doors": null,
-      "place": "Av. Rafael Puig Lluvina, 2",
-      "dest": "Tenerife",
-      "img": "img/vibras.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/vibras/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
-      "slug": "nasty",
-      "name": "Nasty",
-      "start": "2026-12-11T23:00:00+01:00",
-      "end": "2026-12-12T04:00:00+01:00",
-      "doors": null,
-      "place": "Mala Mía Club Tenerife",
-      "dest": "Tenerife",
-      "img": "img/nasty.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/nasty/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
       "slug": "essence-papagayo",
       "name": "Essence - Papagayo",
       "start": "2026-12-12T23:00:00+01:00",
@@ -170,6 +140,21 @@
       "dest": "Tenerife",
       "img": "img/love-night-papagayo.jpg",
       "link": "https://www.getyourtickets.com/event/events-lab/love-night-papagayo/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
+    },
+    {
+      "slug": "nasty",
+      "name": "Nasty",
+      "start": "2026-12-18T23:00:00+01:00",
+      "end": "2026-12-19T04:00:00+01:00",
+      "doors": null,
+      "place": "Mala Mía Club Tenerife",
+      "dest": "Tenerife",
+      "img": "img/nasty.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/nasty/RLAAEAI2",
       "line": "",
       "from": null,
       "extra": "",
@@ -316,5 +301,5 @@
       "tag": ""
     }
   ],
-  "updated": "2026-12-12T03:30+01:00"
+  "updated": "2026-12-12T19:07+01:00"
 }
