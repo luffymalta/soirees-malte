@@ -196,31 +196,6 @@
       }
     },
     {
-      "slug": "new-year-at-infinity-by-hugo-s",
-      "name": "New Year at Infinity by Hugo's",
-      "start": "2026-12-31T21:00:00+01:00",
-      "end": "2027-01-01T04:00:00+01:00",
-      "doors": "20:00",
-      "place": "Infinity by Hugo’s",
-      "dest": "Malta",
-      "img": "img/new-year-at-infinity-by-hugo-s.jpg",
-      "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-infinity-by-hugo-s/RLAAEAI2",
-      "line": {
-        "fr": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
-        "en": "Rooftop with views of the St Julian's fireworks · elegant dress code",
-        "it": "Rooftop con vista sui fuochi d'artificio di St Julian's · dress code elegante",
-        "es": "Rooftop con vistas a los fuegos artificiales de St Julian's · dress code elegante"
-      },
-      "from": null,
-      "extra": "",
-      "tag": {
-        "fr": "Nouvel An",
-        "en": "New Year's Eve",
-        "it": "Capodanno",
-        "es": "Nochevieja"
-      }
-    },
-    {
       "slug": "toy-room-nye-2027-the-midnight-show",
       "name": "Toy Room NYE · The Midnight Show",
       "start": "2026-12-31T21:00:00+01:00",
@@ -235,6 +210,31 @@
         "en": "Grand theatrical show before midnight, confetti, performances all night",
         "it": "Grande show teatrale prima di mezzanotte, coriandoli, performance tutta la notte",
         "es": "Gran show teatral antes de medianoche, confeti, actuaciones toda la noche"
+      },
+      "from": null,
+      "extra": "",
+      "tag": {
+        "fr": "Nouvel An",
+        "en": "New Year's Eve",
+        "it": "Capodanno",
+        "es": "Nochevieja"
+      }
+    },
+    {
+      "slug": "new-year-at-infinity-by-hugo-s",
+      "name": "New Year at Infinity by Hugo's",
+      "start": "2026-12-31T21:00:00+01:00",
+      "end": "2027-01-01T04:00:00+01:00",
+      "doors": "20:00",
+      "place": "Infinity by Hugo’s",
+      "dest": "Malta",
+      "img": "img/new-year-at-infinity-by-hugo-s.jpg",
+      "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-infinity-by-hugo-s/RLAAEAI2",
+      "line": {
+        "fr": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
+        "en": "Rooftop with views of the St Julian's fireworks · elegant dress code",
+        "it": "Rooftop con vista sui fuochi d'artificio di St Julian's · dress code elegante",
+        "es": "Rooftop con vistas a los fuegos artificiales de St Julian's · dress code elegante"
       },
       "from": null,
       "extra": "",
@@ -301,5 +301,5 @@
       "tag": ""
     }
   ],
-  "updated": "2026-12-18T06:18+01:00"
+  "updated": "2026-12-18T13:41+01:00"
 }
