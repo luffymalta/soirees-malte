@@ -11,61 +11,6 @@
   "top10": [],
   "events": [
     {
-      "slug": "naugty-xmas-toyroom",
-      "name": "Naughty Xmas",
-      "start": "2026-12-19T23:00:00+01:00",
-      "end": "2026-12-20T04:00:00+01:00",
-      "doors": null,
-      "place": "Toy Room Malta",
-      "dest": "Malta",
-      "img": "img/naugty-xmas-toyroom.jpg",
-      "link": "https://www.getyourtickets.com/event/life-events-ltd/naugty-xmas-toyroom/RLAAEAI2",
-      "line": {
-        "fr": "Le Grinch prend Toy Room : show de batterie live, danseuses, surprises",
-        "en": "The Grinch takes over Toy Room: live drum show, dancers, surprises",
-        "it": "Il Grinch conquista il Toy Room: show di batteria dal vivo, ballerine, sorprese",
-        "es": "El Grinch toma Toy Room: show de batería en directo, bailarinas, sorpresas"
-      },
-      "from": null,
-      "extra": "",
-      "tag": {
-        "fr": "Spécial Noël",
-        "en": "Christmas special",
-        "it": "Speciale Natale",
-        "es": "Especial Navidad"
-      }
-    },
-    {
-      "slug": "essence-papagayo",
-      "name": "Essence - Papagayo",
-      "start": "2026-12-19T23:00:00+01:00",
-      "end": "2026-12-20T04:00:00+01:00",
-      "doors": null,
-      "place": "Papagayo Tenerife",
-      "dest": "Tenerife",
-      "img": "img/essence-papagayo.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/essence-papagayo/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
-      "slug": "urban-tenerife",
-      "name": "Urban Tenerife",
-      "start": "2026-12-19T23:00:00+01:00",
-      "end": "2026-12-20T04:00:00+01:00",
-      "doors": null,
-      "place": "Mala Mía Club Tenerife",
-      "dest": "Tenerife",
-      "img": "img/urban-tenerife.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/urban-tenerife/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
       "slug": "glow-night-el-nido",
       "name": "Glow Night - El Nido",
       "start": "2026-12-20T23:00:00+01:00",
@@ -196,6 +141,36 @@
       }
     },
     {
+      "slug": "essence-papagayo",
+      "name": "Essence - Papagayo",
+      "start": "2026-12-26T23:00:00+01:00",
+      "end": "2026-12-27T05:00:00+01:00",
+      "doors": "22:30",
+      "place": "Papagayo Tenerife",
+      "dest": "Tenerife",
+      "img": "img/essence-papagayo.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/essence-papagayo/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
+    },
+    {
+      "slug": "urban-tenerife",
+      "name": "Urban Tenerife",
+      "start": "2026-12-26T23:00:00+01:00",
+      "end": "2026-12-27T05:00:00+01:00",
+      "doors": null,
+      "place": "Mala Mía Club Tenerife",
+      "dest": "Tenerife",
+      "img": "img/urban-tenerife.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/urban-tenerife/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
+    },
+    {
       "slug": "toy-room-nye-2027-the-midnight-show",
       "name": "Toy Room NYE · The Midnight Show",
       "start": "2026-12-31T21:00:00+01:00",
@@ -301,5 +276,5 @@
       "tag": ""
     }
   ],
-  "updated": "2026-12-19T20:06+01:00"
+  "updated": "2026-12-20T05:56+01:00"
 }
