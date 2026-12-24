@@ -41,21 +41,6 @@
       "tag": ""
     },
     {
-      "slug": "essence-papagayo",
-      "name": "Essence - Papagayo",
-      "start": "2026-12-26T23:00:00+01:00",
-      "end": "2026-12-27T05:00:00+01:00",
-      "doors": "22:30",
-      "place": "Papagayo Tenerife",
-      "dest": "Tenerife",
-      "img": "img/essence-papagayo.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/essence-papagayo/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
       "slug": "urban-tenerife",
       "name": "Urban Tenerife",
       "start": "2026-12-26T23:00:00+01:00",
@@ -71,15 +56,15 @@
       "tag": ""
     },
     {
-      "slug": "tumbao",
-      "name": "Tumbao",
-      "start": "2026-12-27T23:00:00+01:00",
-      "end": "2026-12-28T04:00:00+01:00",
-      "doors": null,
-      "place": "WILD Tenerife - Disco Bar",
+      "slug": "essence-papagayo",
+      "name": "Essence - Papagayo",
+      "start": "2026-12-26T23:00:00+01:00",
+      "end": "2026-12-27T05:00:00+01:00",
+      "doors": "22:30",
+      "place": "Papagayo Tenerife",
       "dest": "Tenerife",
-      "img": "img/tumbao.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/tumbao/RLAAEAI2",
+      "img": "img/essence-papagayo.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/essence-papagayo/RLAAEAI2",
       "line": "",
       "from": null,
       "extra": "",
@@ -95,6 +80,21 @@
       "dest": "Tenerife",
       "img": "img/piknik-papagayo.jpg",
       "link": "https://www.getyourtickets.com/event/events-lab/piknik-papagayo/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
+    },
+    {
+      "slug": "tumbao",
+      "name": "Tumbao",
+      "start": "2026-12-27T23:00:00+01:00",
+      "end": "2026-12-28T04:00:00+01:00",
+      "doors": null,
+      "place": "WILD Tenerife - Disco Bar",
+      "dest": "Tenerife",
+      "img": "img/tumbao.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/tumbao/RLAAEAI2",
       "line": "",
       "from": null,
       "extra": "",
@@ -236,5 +236,5 @@
       "tag": ""
     }
   ],
-  "updated": "2026-12-24T11:17+01:00"
+  "updated": "2026-12-24T19:43+01:00"
 }
