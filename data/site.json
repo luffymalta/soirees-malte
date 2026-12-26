@@ -41,21 +41,6 @@
       "tag": ""
     },
     {
-      "slug": "tumbao",
-      "name": "Tumbao",
-      "start": "2026-12-27T23:00:00+01:00",
-      "end": "2026-12-28T04:00:00+01:00",
-      "doors": null,
-      "place": "WILD Tenerife - Disco Bar",
-      "dest": "Tenerife",
-      "img": "img/tumbao.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/tumbao/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
       "slug": "piknik-papagayo",
       "name": "Piknik - Papagayo",
       "start": "2026-12-27T23:00:00+01:00",
@@ -65,6 +50,21 @@
       "dest": "Tenerife",
       "img": "img/piknik-papagayo.jpg",
       "link": "https://www.getyourtickets.com/event/events-lab/piknik-papagayo/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
+    },
+    {
+      "slug": "tumbao",
+      "name": "Tumbao",
+      "start": "2026-12-27T23:00:00+01:00",
+      "end": "2026-12-28T04:00:00+01:00",
+      "doors": null,
+      "place": "WILD Tenerife - Disco Bar",
+      "dest": "Tenerife",
+      "img": "img/tumbao.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/tumbao/RLAAEAI2",
       "line": "",
       "from": null,
       "extra": "",
@@ -221,5 +221,5 @@
       "tag": ""
     }
   ],
-  "updated": "2026-12-26T10:53+01:00"
+  "updated": "2026-12-26T18:40+01:00"
 }
