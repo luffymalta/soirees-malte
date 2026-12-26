@@ -11,21 +11,6 @@
   "top10": [],
   "events": [
     {
-      "slug": "nasty",
-      "name": "Nasty",
-      "start": "2026-12-25T23:00:00+01:00",
-      "end": "2026-12-26T05:00:00+01:00",
-      "doors": null,
-      "place": "Mala Mía Club Tenerife",
-      "dest": "Tenerife",
-      "img": "img/nasty.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/nasty/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
       "slug": "essence-papagayo",
       "name": "Essence - Papagayo",
       "start": "2026-12-26T23:00:00+01:00",
@@ -236,5 +221,5 @@
       "tag": ""
     }
   ],
-  "updated": "2026-12-25T19:42+01:00"
+  "updated": "2026-12-26T10:53+01:00"
 }
