@@ -11,126 +11,6 @@
   "top10": [],
   "events": [
     {
-      "slug": "toy-room-nye-2027-the-midnight-show",
-      "name": "Toy Room NYE · The Midnight Show",
-      "start": "2026-12-31T21:00:00+01:00",
-      "end": "2027-01-01T04:00:00+01:00",
-      "doors": null,
-      "place": "Toy Room Malta",
-      "dest": "Malta",
-      "img": "img/toy-room-nye-2027-the-midnight-show.jpg",
-      "link": "https://www.getyourtickets.com/event/life-events-ltd/toy-room-nye-2027-the-midnight-show/RLAAEAI2",
-      "line": {
-        "fr": "Grand show théâtral avant minuit, confettis, performances toute la nuit",
-        "en": "Grand theatrical show before midnight, confetti, performances all night",
-        "it": "Grande show teatrale prima di mezzanotte, coriandoli, performance tutta la notte",
-        "es": "Gran show teatral antes de medianoche, confeti, actuaciones toda la noche"
-      },
-      "from": null,
-      "extra": "",
-      "tag": {
-        "fr": "Nouvel An",
-        "en": "New Year's Eve",
-        "it": "Capodanno",
-        "es": "Nochevieja"
-      }
-    },
-    {
-      "slug": "new-year-at-infinity-by-hugo-s",
-      "name": "New Year at Infinity by Hugo's",
-      "start": "2026-12-31T21:00:00+01:00",
-      "end": "2027-01-01T04:00:00+01:00",
-      "doors": "20:00",
-      "place": "Infinity by Hugo’s",
-      "dest": "Malta",
-      "img": "img/new-year-at-infinity-by-hugo-s.jpg",
-      "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-infinity-by-hugo-s/RLAAEAI2",
-      "line": {
-        "fr": "Rooftop avec vue sur les feux d'artifice de St Julian's · dress code élégant",
-        "en": "Rooftop with views of the St Julian's fireworks · elegant dress code",
-        "it": "Rooftop con vista sui fuochi d'artificio di St Julian's · dress code elegante",
-        "es": "Rooftop con vistas a los fuegos artificiales de St Julian's · dress code elegante"
-      },
-      "from": null,
-      "extra": "",
-      "tag": {
-        "fr": "Nouvel An",
-        "en": "New Year's Eve",
-        "it": "Capodanno",
-        "es": "Nochevieja"
-      }
-    },
-    {
-      "slug": "nye-papagayo",
-      "name": "NYE - Papagayo",
-      "start": "2026-12-31T22:00:00+01:00",
-      "end": "2027-01-01T06:00:00+01:00",
-      "doors": null,
-      "place": "Papagayo Tenerife",
-      "dest": "Tenerife",
-      "img": "img/nye-papagayo.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/nye-papagayo/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
-      "slug": "new-year-at-twentytwo",
-      "name": "New Year at Twenty Two",
-      "start": "2026-12-31T22:30:00+01:00",
-      "end": "2027-01-01T04:00:00+01:00",
-      "doors": null,
-      "place": "Portomaso Business Tower",
-      "dest": "Malta",
-      "img": "img/new-year-at-twentytwo.jpg",
-      "link": "https://www.getyourtickets.com/event/life-events-ltd/new-year-at-twentytwo/RLAAEAI2",
-      "line": {
-        "fr": "Le rooftop le plus haut de Malte, DJs internationaux, feux d'artifice",
-        "en": "Malta's highest rooftop, international DJs, fireworks",
-        "it": "Il rooftop più alto di Malta, DJ internazionali, fuochi d'artificio",
-        "es": "El rooftop más alto de Malta, DJs internacionales, fuegos artificiales"
-      },
-      "from": null,
-      "extra": "",
-      "tag": {
-        "fr": "Nouvel An",
-        "en": "New Year's Eve",
-        "it": "Capodanno",
-        "es": "Nochevieja"
-      }
-    },
-    {
-      "slug": "noche-vieja-mala-mia",
-      "name": "Noche Vieja - Mala Mia",
-      "start": "2026-12-31T23:45:00+01:00",
-      "end": "2027-01-01T06:00:00+01:00",
-      "doors": null,
-      "place": "Mala Mía Club Tenerife",
-      "dest": "Tenerife",
-      "img": "img/noche-vieja-mala-mia.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/noche-vieja-mala-mia/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
-      "slug": "nasty",
-      "name": "Nasty",
-      "start": "2027-01-01T00:00:00+01:00",
-      "end": "2027-01-01T04:00:00+01:00",
-      "doors": null,
-      "place": "Mala Mía Club Tenerife",
-      "dest": "Tenerife",
-      "img": "img/nasty.jpg",
-      "link": "https://www.getyourtickets.com/event/events-lab/nasty/RLAAEAI2",
-      "line": "",
-      "from": null,
-      "extra": "",
-      "tag": ""
-    },
-    {
       "slug": "la-loka-papagayo",
       "name": "La loka - Papagayo",
       "start": "2027-01-01T23:00:00+01:00",
@@ -234,7 +114,22 @@
       "from": null,
       "extra": "",
       "tag": ""
+    },
+    {
+      "slug": "nasty",
+      "name": "Nasty",
+      "start": "2027-01-08T00:00:00+01:00",
+      "end": "2027-01-08T04:00:00+01:00",
+      "doors": null,
+      "place": "Mala Mía Club Tenerife",
+      "dest": "Tenerife",
+      "img": "img/nasty.jpg",
+      "link": "https://www.getyourtickets.com/event/events-lab/nasty/RLAAEAI2",
+      "line": "",
+      "from": null,
+      "extra": "",
+      "tag": ""
     }
   ],
-  "updated": "2026-12-31T07:15+01:00"
+  "updated": "2027-01-01T07:50+01:00"
 }
